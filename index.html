@@ -1,5 +1,6 @@
 <!DOCTYPE html><html><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2563eb">
 <title>MonicApp</title>
 <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
@@ -20,7 +21,6 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 .tabs{display:flex;gap:8px;margin:12px 0}.tabs button{flex:1;background:#dbeafe;color:#2563eb}
 .tabs button.aktif{background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff}
 .sembunyi{display:none}
-/* Absensi asli */
 .absen-wrap{max-width:480px;margin:0 auto}
 .absen-card{background:#fff;border-radius:16px;padding:20px}
 .absen-card h2{text-align:center;margin:0;color:#222}
@@ -64,7 +64,7 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 
 <div id="halBbm">
 <h2 style="padding:16px 0 0">🚗 OCR Kendaraan</h2>
-<p class="small">Foto 3x, OCR jalan otomatis, cek hasil, baru Simpan. API Gemini sama dengan program utang kemarin.</p>
+<p class="small">Cukup Foto; Dashboard, No Polisi/No Lambung, dan Struk BBM /Fuel Chit</p>
 
 <div class="card">
 <h3>1. Dashboard Mobil - KM Odometer</h3>
@@ -174,7 +174,6 @@ function bukaTab(nama){
   if(nama==='user') muatUser();
 }
 
-/* ===== OCR Kendaraan asli ===== */
 function kompres(file, maksKB, maksSisi, cb) {
   const img = new Image(), url = URL.createObjectURL(file);
   img.onload = function() {
@@ -236,7 +235,6 @@ function render(d) {
 }
 async function hapus(id) { if (confirm('Hapus data ini?')) render(await apiPost({ action: 'hapus', id: id })); }
 
-/* ===== Presensi Face ID asli ===== */
 function updateJam(){ const d=new Date(); document.getElementById('jam').innerText=d.toLocaleTimeString('id-ID'); document.getElementById('tgl').innerText=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); } setInterval(updateJam,1000); updateJam();
 function hitungJarak(a,b,c,d){ const R=6371000,dl=(c-a)*Math.PI/180,dn=(d-b)*Math.PI/180; const x=Math.sin(dl/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dn/2)**2; return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x)); }
 function aturTombol(m,p){ let bm=document.getElementById('btnMasuk'),bp=document.getElementById('btnPulang'),inf=document.getElementById('statusHariIni'); if(m&&p){ bm.disabled=true;bm.innerText="MASUK ✅ SUDAH";bp.disabled=true;bp.innerText="PULANG ✅ SUDAH";inf.innerText="✅ Presensi hari ini sudah lengkap"; } else if(m){ bm.disabled=true;bm.innerText="MASUK ✅ SUDAH";bp.disabled=false;bp.innerText="PULANG";inf.innerText="✅ Sudah MASUK, tinggal PULANG."; } else { bm.disabled=false;bm.innerText="MASUK";bp.disabled=true;bp.innerText="PULANG (Harus MASUK dulu)";inf.innerText="Belum absen hari ini."; } }
@@ -297,7 +295,6 @@ async function syncAntrian(){
 }
 window.addEventListener('online', syncAntrian);
 
-/* ===== User ===== */
 async function muatUser(){
   try{
     const d = await apiPost({action:'listUsers'});
@@ -316,4 +313,5 @@ async function hapusUser(username){ if(confirm('Hapus user '+username+'?')){ try
 if(token && me) tampilApp();
 updateAntrian();
 if(navigator.onLine && me){ setTimeout(syncAntrian, 2000); }
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script></body></html>

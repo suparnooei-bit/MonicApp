@@ -18,9 +18,24 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 .hasil b{color:#2563eb}.preview{display:none;max-width:100%;border-radius:12px;margin:8px 0;border:1px solid #eee}
 .badge{background:#dbeafe;color:#2563eb;padding:2px 8px;border-radius:20px;font-size:12px}
 .total{font-weight:800;color:#2563eb}
-.tabs{display:flex;gap:8px;margin:12px 0}.tabs button{flex:1;background:#dbeafe;color:#2563eb}
-.tabs button.aktif{background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff}
 .sembunyi{display:none}
+.topbar{position:sticky;top:0;z-index:20;margin:0 -16px 16px;padding:12px 16px;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-size:20px;font-weight:800;cursor:pointer}
+.userbox{display:flex;align-items:center;gap:10px}
+.userbox small{display:block;color:#cbd5e1;font-size:11px;text-align:right}
+.userbox b{font-size:14px}
+.avatar{width:38px;height:38px;border-radius:50%;background:#22c55e;display:grid;place-items:center;font-weight:800;flex:none}
+.btn-logout{width:auto;background:#ef4444;padding:8px 12px;border-radius:999px;margin:0}
+.hi{font-size:22px;font-weight:800;margin:4px 0 2px}
+.banner{background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;border-radius:16px;padding:16px;margin-bottom:16px}
+.banner b{font-size:17px}.banner p{margin:6px 0 0;opacity:.92;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menu{border:0;background:#fff;color:#0f172a;border-radius:16px;padding:18px 14px;text-align:left;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.06);margin:0}
+.menu .icon{font-size:30px}.menu b{display:block;margin:8px 0 3px;font-size:15px}.menu span{color:#64748b;font-size:12px;font-weight:400}
+.menu:disabled{opacity:.45;cursor:not-allowed;background:#fff;color:#0f172a}
+.badge-aktif{display:inline-block;margin-top:8px;font-size:10px;padding:3px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700}
+.badge-soon{display:inline-block;margin-top:8px;font-size:10px;padding:3px 8px;border-radius:999px;background:#e2e8f0;color:#64748b;font-weight:700}
+.btn-back{width:auto;background:#dbeafe;color:#2563eb;padding:8px 14px;border-radius:999px}
 .absen-wrap{max-width:480px;margin:0 auto}
 .absen-card{background:#fff;border-radius:16px;padding:20px}
 .absen-card h2{text-align:center;margin:0;color:#222}
@@ -54,18 +69,35 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 </div>
 
 <div id="boxApp" class="sembunyi">
-<div class="tabs">
-<button id="tabBbm" class="aktif" onclick="bukaTab('bbm')">🚗 OCR Kendaraan</button>
-<button id="tabAbsen" onclick="bukaTab('absen')">📍 Absensi</button>
-<button id="tabUser" onclick="bukaTab('user')">👤 User</button>
-<button onclick="logout()">Logout</button>
+<header class="topbar">
+  <div class="logo" onclick="bukaTab('home')">MonicApp</div>
+  <div class="userbox">
+    <div><small id="infoRole">Login sebagai</small><b id="infoUser">-</b></div>
+    <div class="avatar" id="avatarUser">?</div>
+    <button class="btn-logout" onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<div id="halHome">
+  <div class="hi">Hi, <span id="namaHi">-</span> 👋</div>
+  <p class="small" style="margin:0 0 14px">Selamat datang di MonicApp, pilih menu di bawah</p>
+  <div class="banner"><b>MonicApp</b><p>OCR Kendaraan, Absensi &amp; User Management dalam satu aplikasi.</p></div>
+  <div class="grid">
+    <button class="menu" onclick="bukaTab('bbm')"><div class="icon">🚗</div><b>OCR Kendaraan</b><span>Scan dashboard, plat &amp; struk BBM</span><br><span class="badge-aktif">AKTIF</span></button>
+    <button class="menu" onclick="bukaTab('absen')"><div class="icon">📍</div><b>Absensi</b><span>Presensi MASUK / PULANG + Face ID</span><br><span class="badge-aktif">AKTIF</span></button>
+    <button class="menu" id="menuUser" onclick="bukaTab('user')"><div class="icon">👥</div><b>User Management</b><span>Kelola user, role &amp; NIP</span><br><span class="badge-aktif">AKTIF</span></button>
+    <button class="menu" disabled><div class="icon">📦</div><b>Modul Baru</b><span>Slot modul berikutnya</span><br><span class="badge-soon">SOON</span></button>
+    <button class="menu" disabled><div class="icon">🧰</div><b>Modul Baru</b><span>Slot modul berikutnya</span><br><span class="badge-soon">SOON</span></button>
+    <button class="menu" disabled><div class="icon">⛽</div><b>Modul Baru</b><span>Slot modul berikutnya</span><br><span class="badge-soon">SOON</span></button>
+    <button class="menu" disabled><div class="icon">📋</div><b>Modul Baru</b><span>Slot modul berikutnya</span><br><span class="badge-soon">SOON</span></button>
+    <button class="menu" disabled><div class="icon">⚙️</div><b>Modul Baru</b><span>Slot modul berikutnya</span><br><span class="badge-soon">SOON</span></button>
+  </div>
 </div>
-<p class="small" id="infoUser"></p>
 
-<div id="halBbm">
-<h2 style="padding:16px 0 0">🚗 OCR Kendaraan</h2>
+<div id="halBbm" class="sembunyi">
+<button class="btn-back" onclick="bukaTab('home')">← Menu</button>
+<h2 style="padding:12px 0 0">🚗 OCR Kendaraan</h2>
 <p class="small">Cukup Foto; Dashboard, No Polisi/No Lambung, dan Struk BBM /Fuel Chit</p>
-
 <div class="card">
 <h3>1. Dashboard Mobil - KM Odometer</h3>
 <div class="row"><button onclick="f_dashboard_cam.click()">📷 Foto Dashboard</button><button class="btn-file" onclick="f_dashboard_file.click()">Choose File</button></div>
@@ -74,7 +106,6 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 <img id="prev_dashboard" class="preview"><div class="small" id="info_dashboard">Foto odometer yang jelas, jangan miring.</div>
 <div class="hasil" id="hasil_dashboard" style="display:none"></div>
 </div>
-
 <div class="card">
 <h3>2. No Polis / Plat Mobil</h3>
 <div class="row"><button onclick="f_plat_cam.click()">📷 Foto Plat</button><button class="btn-file" onclick="f_plat_file.click()">Choose File</button></div>
@@ -83,7 +114,6 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 <img id="prev_plat" class="preview"><div class="small" id="info_plat">Foto plat nomor / STNK, plat harus lurus.</div>
 <div class="hasil" id="hasil_plat" style="display:none"></div>
 </div>
-
 <div class="card">
 <h3>3. Struk Pengisian BBM</h3>
 <div class="row"><button onclick="f_struk_cam.click()">📷 Foto Struk BBM</button><button class="btn-file" onclick="f_struk_file.click()">Choose File</button></div>
@@ -92,9 +122,8 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 <img id="prev_struk" class="preview"><div class="small" id="info_struk">Foto struk BBM lurus, dekat.</div>
 <div class="hasil" id="hasil_struk" style="display:none"></div>
 </div>
-
 <div class="card">
-<h3>✅ Cek Hasil & Simpan</h3>
+<h3>✅ Cek Hasil &amp; Simpan</h3>
 <div class="small">Hasil OCR bisa diedit manual sebelum disimpan.</div>
 <div class="row"><input type="date" id="in_tanggal"><input id="in_nopol" placeholder="No Polisi"></div>
 <div class="row"><input type="number" id="in_km" placeholder="KM Odometer"><input type="number" step="0.01" id="in_liter" placeholder="Liter BBM"></div>
@@ -102,11 +131,11 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 <input id="in_ket" placeholder="Keterangan, cth: Pertalite SPBU ...">
 <button id="btnSimpan" onclick="simpan()">Simpan Semua</button>
 </div>
-
 <div class="card"><h3>Riwayat OCR Kendaraan</h3><div id="list">Memuat...</div></div>
 </div>
 
 <div id="halAbsen" class="sembunyi">
+<button class="btn-back" onclick="bukaTab('home')" style="margin-bottom:12px">← Menu</button>
 <div class="absen-wrap"><div class="absen-card">
 <h2>📍 PRESENSI FACE ID</h2>
 <div id="jam">00:00:00</div><div id="tgl">...</div><div id="lokasi">Mencari GPS...</div><div id="jarakText">Mengecek jarak...</div><div id="faceStatus">⏳ Memuat AI...</div>
@@ -116,7 +145,8 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 </div>
 
 <div id="halUser" class="sembunyi">
-<h2 style="padding:16px 0 0">👤 User Management</h2>
+<button class="btn-back" onclick="bukaTab('home')">← Menu</button>
+<h2 style="padding:12px 0 0">👤 User Management</h2>
 <div class="card">
 <div class="row"><input id="uUsername" placeholder="Username"><input id="uPassword" placeholder="Password (kosongkan kalau tidak ganti)"></div>
 <div class="row"><select id="uRole"><option>admin</option><option>operator</option><option>viewer</option><option>karyawan</option></select><input id="uNip" placeholder="NIP"></div>
@@ -160,16 +190,20 @@ function logout(){ localStorage.removeItem('monic_token'); localStorage.removeIt
 function tampilApp(){
   el('boxLogin').classList.add('sembunyi');
   el('boxApp').classList.remove('sembunyi');
-  el('infoUser').textContent = me.nama+' ('+me.role+')'+(me.nip?' - NIP '+me.nip:'');
-  el('tabUser').style.display = me.role==='admin' ? '' : 'none';
+  el('infoUser').textContent = me.nama || me.username;
+  el('infoRole').textContent = me.role + (me.nip ? ' • NIP ' + me.nip : '');
+  el('namaHi').textContent = me.nama || me.username;
+  el('avatarUser').textContent = (me.nama || me.username || '?').charAt(0).toUpperCase();
+  el('menuUser').style.display = me.role==='admin' ? '' : 'none';
+  bukaTab('home');
   apiPost({action:'list'}).then(render).catch(e => list.innerHTML = 'Gagal load: ' + e.message);
-  if(me.role==='karyawan') bukaTab('absen');
 }
 function bukaTab(nama){
-  ['bbm','absen','user'].forEach(x=>el('hal'+x[0].toUpperCase()+x.slice(1)).classList.toggle('sembunyi',x!==nama));
-  el('tabBbm').classList.toggle('aktif',nama==='bbm');
-  el('tabAbsen').classList.toggle('aktif',nama==='absen');
-  el('tabUser').classList.toggle('aktif',nama==='user');
+  el('halHome').classList.toggle('sembunyi', nama!=='home');
+  el('halBbm').classList.toggle('sembunyi', nama!=='bbm');
+  el('halAbsen').classList.toggle('sembunyi', nama!=='absen');
+  el('halUser').classList.toggle('sembunyi', nama!=='user');
+  window.scrollTo(0,0);
   if(nama==='absen') tampilPresensi();
   if(nama==='user') muatUser();
 }
@@ -241,7 +275,7 @@ function aturTombol(m,p){ let bm=document.getElementById('btnMasuk'),bp=document
 if(navigator.geolocation){ navigator.geolocation.getCurrentPosition(p=>{ lat=p.coords.latitude;lng=p.coords.longitude;alamat='https://maps.google.com/?q='+lat+','+lng; document.getElementById('lokasi').innerText='Lokasi: '+lat.toFixed(5)+', '+lng.toFixed(5); jarakSaatIni=hitungJarak(lat,lng,LAT_KANTOR,LNG_KANTOR); document.getElementById('jarakText').innerText='Jarak ke kantor: '+Math.round(jarakSaatIni)+' meter'; if(jarakSaatIni>RADIUS_MAX){ document.getElementById('kotakAlasan').style.display='block'; } else { document.getElementById('kotakAlasan').style.display='none'; } }); }
 async function loadAI(){ try{ const M='https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/'; await faceapi.nets.ssdMobilenetv1.loadFromUri(M); await faceapi.nets.faceLandmark68Net.loadFromUri(M); await faceapi.nets.faceRecognitionNet.loadFromUri(M); aiSiap=true; document.getElementById('faceStatus').innerText='✅ AI Siap'; if(me) loadRefFace(); }catch(e){ document.getElementById('faceStatus').innerText='⚠️ MODE OFFLINE: Foto tetap bisa, verifikasi manual nanti.'; } } loadAI();
 async function tampilPresensi(){
-  document.getElementById('haloNama').innerText = me.nip ? "Halo, "+me.nama+" - NIP "+me.nip : "User ini belum ada NIP, isi dulu di tab User";
+  document.getElementById('haloNama').innerText = me.nip ? "Halo, "+me.nama+" - NIP "+me.nip : "User ini belum ada NIP, isi dulu di User Management";
   if(me.nip && navigator.onLine){ try{ let r=await apiPost({action:'cekStatus'}); aturTombol(r.sudahMasuk,r.sudahPulang);
         if(r.sudahMasuk && r.sudahPulang){ localStorage.removeItem('antrian_presensi'); } else if(r.sudahMasuk){ let a=JSON.parse(localStorage.getItem('antrian_presensi')||'[]'); a=a.filter(p=>p.status!=='MASUK'); localStorage.setItem('antrian_presensi',JSON.stringify(a)); } updateAntrian(); }catch(e){ document.getElementById('statusHariIni').innerText=e.message; } }
   loadRefFace(); muatRiwayatAbsensi();
@@ -268,7 +302,7 @@ async function loadRefFace(){
 document.getElementById('fileFoto').addEventListener('change',function(e){ let file=e.target.files[0]; if(!file) return; let reader=new FileReader(); reader.onload=function(ev){ let img=new Image(); img.onload=async()=>{ let c=document.createElement('canvas'); let w=img.width,h=img.height; if(w>500){h=h*500/w;w=500;} c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h); fotoData=c.toDataURL('image/jpeg',0.5); document.getElementById('preview').src=fotoData; document.getElementById('preview').style.display='block'; if(!navigator.onLine||!aiSiap||!refDescriptor){ isVerified=true;faceScore=0; document.getElementById('faceStatus').innerText='⚠️ OFFLINE: Foto tersimpan, verifikasi manual nanti.'; return; } let det=await detectWajah(img); if(!det){ alert('Tidak ada wajah! Foto ulang'); isVerified=false; return; } let dist=faceapi.euclideanDistance(refDescriptor,det.descriptor); faceScore=(1-dist).toFixed(2); if(dist<0.6){ isVerified=true; document.getElementById('faceStatus').innerText='✅ COCOK '+Math.round((1-dist)*100)+'%'; } else { isVerified=false; alert('Wajah bukan '+me.nama); fotoData=""; document.getElementById('preview').style.display='none'; } }; img.src=ev.target.result; }; reader.readAsDataURL(file); e.target.value=''; });
 async function kirim(status){
   if(!me) return alert('Login dulu');
-  if(!me.nip) return alert('User ini belum diisi NIP-nya di tab User');
+  if(!me.nip) return alert('User ini belum diisi NIP-nya di User Management');
   if(!fotoData) return alert('Foto dulu!');
   if(!isVerified&&navigator.onLine&&aiSiap) return alert('Wajah belum cocok');
   let alasan=document.getElementById('alasanInput').value.trim();

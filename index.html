@@ -66,6 +66,13 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 .filter-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
 .filter-row button{background:#dbeafe;color:#2563eb;padding:8px 4px;font-size:12px}
 .filter-row button.aktif{background:#2563eb;color:#fff}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dash-box{border-radius:14px;padding:14px;color:#fff;cursor:pointer;text-align:center}
+.dash-box b{font-size:30px;display:block}
+.dash-box span{font-size:12px;font-weight:700}
+.submenu-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.submenu-row button{background:#dbeafe;color:#2563eb;padding:9px 2px;font-size:12px}
+.submenu-row button.aktif{background:#2563eb;color:#fff}
 </style></head><body>
 <div id="boxLogin" style="padding-top:24px"><div class="card"><img src="logo.png" alt="MonicApp" class="logo-login"><h3 style="text-align:center">Login</h3>
 <input id="username" placeholder="Username"><input id="password" type="password" placeholder="Password">
@@ -86,7 +93,7 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 <button class="menu" id="menuUser" onclick="bukaTab('user')"><div class="icon i-ungu">👥</div><b>User Management</b></button>
 <button class="menu" onclick="bukaTab('ktp')"><div class="icon i-abu">🪪</div><b>Input KTP</b></button>
 <button class="menu" onclick="bukaTab('opname')"><div class="icon i-oranye">📦</div><b>Stock Opname</b></button>
-<button class="menu" disabled><div class="icon i-merah">🚗</div><b>Modul Baru</b></button>
+<button class="menu" onclick="bukaTab('bdrfu')"><div class="icon i-merah">🚧</div><b>BD/RFU</b></button>
 <button class="menu" disabled><div class="icon i-teal">📋</div><b>Modul Baru</b></button>
 <button class="menu" disabled><div class="icon i-pink">⚙️</div><b>Modul Baru</b></button>
 </div></div></div>
@@ -158,7 +165,6 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 <button class="btn-back" onclick="bukaTab('home')">← Menu</button>
 <h2 style="padding:12px 0 0">📦 Stock Opname</h2>
 <p class="small">Upload XLS, dokumen dibuat otomatis per Perusahaan + Warehouse, counting fisik scan QR kartu stock</p>
-
 <div id="opDaftar">
 <div class="card" id="cardUploadOpname"><h3>Upload Data Opname (XLS)</h3>
 <div class="small">Format kolom: Perusahaan, Warehouse, No Item, Material ID, Deskripsi, Qty Buku</div>
@@ -167,7 +173,6 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 <button id="btnUploadOpname" class="sembunyi" onclick="uploadOpname()">Buat Dokumen &amp; Upload</button></div>
 <div class="card"><h3>Dokumen Stock Opname</h3><div id="listDocs">Memuat...</div></div>
 </div>
-
 <div id="opDetail" class="sembunyi">
 <button class="btn-back" onclick="tutupDokumen()">← Daftar Dokumen</button>
 <div class="card" style="margin-top:12px"><h3 id="judulDoc">-</h3>
@@ -190,7 +195,6 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 </div>
 <div id="hasilLaporan"></div>
 </div>
-
 <div class="card sembunyi" id="cardCounting"><h3>Counting Fisik</h3>
 <div class="hasil" id="infoCounting"></div>
 <input type="number" step="any" id="qtyFisik" placeholder="Qty Fisik hasil hitung" inputmode="decimal">
@@ -203,8 +207,71 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 <div class="hasil" id="infoQtyAkhir"></div>
 <button onclick="simpanVerifikasi()">Simpan Verifikasi</button>
 </div></div>
-
 <div class="card"><h3>Daftar Item</h3><div id="listItems">Memuat...</div></div>
+</div>
+</div>
+
+<div id="halBdrfu" class="sembunyi">
+<button class="btn-back" onclick="bukaTab('home')">← Menu</button>
+<h2 style="padding:12px 0 0">🚧 BD / RFU</h2>
+<p class="small">Data unit Breakdown dan Ready For Use</p>
+<div class="submenu-row">
+<button id="subDash" class="aktif" onclick="bukaSubBDRFU('dash')">📊 Dashboard</button>
+<button id="subBD" onclick="bukaSubBDRFU('bd')">🔴 Input BD</button>
+<button id="subRFU" onclick="bukaSubBDRFU('rfu')">🟢 RFU</button>
+<button id="subLaporan" onclick="bukaSubBDRFU('laporan')">📄 Laporan</button>
+</div>
+<div id="bdDash">
+<div class="card" id="cardUploadUnit"><h3>Upload Data Unit (XLS)</h3>
+<div class="small">Format kolom: No Identifikasi, Nama Aset, Lokasi, CostCenter</div>
+<input type="file" id="fileUnit" accept=".xls,.xlsx" onchange="bacaXlsUnit(this)">
+<div id="previewUnit"></div>
+<button id="btnUploadUnit" class="sembunyi" onclick="uploadUnit()">Upload Data Unit</button></div>
+<div class="card"><h3>Dashboard Unit BD</h3>
+<div class="dash-grid">
+<div class="dash-box" style="background:linear-gradient(135deg,#dc2626,#f43f5e)" onclick="filterDashboard('semua')"><b id="dashTotal">0</b><span>Total Unit BD</span></div>
+<div class="dash-box" style="background:linear-gradient(135deg,#ea580c,#f59e0b)" onclick="filterDashboard('hariini')"><b id="dashHariIni">0</b><span>BD Hari Ini</span></div>
+<div class="dash-box" style="background:linear-gradient(135deg,#d97706,#f59e0b)" onclick="filterDashboard('1')"><b id="dash1">0</b><span>BD &gt; 1 Hari</span></div>
+<div class="dash-box" style="background:linear-gradient(135deg,#b45309,#ea580c)" onclick="filterDashboard('7')"><b id="dash7">0</b><span>BD &gt; 7 Hari</span></div>
+<div class="dash-box" style="background:linear-gradient(135deg,#7f1d1d,#dc2626)" onclick="filterDashboard('30')"><b id="dash30">0</b><span>BD &gt; 30 Hari</span></div>
+</div>
+<h3 style="margin-top:14px" id="judulDashList">Unit Sedang BD</h3>
+<div id="listDashBD">Memuat...</div></div>
+</div>
+<div id="bdInput" class="sembunyi">
+<div class="card"><h3>🔴 Input BD (Breakdown)</h3>
+<div class="row"><button onclick="f_unit_cam.click()">📷 OCR No Unit</button><button class="btn-file" onclick="f_unit_file.click()">Choose File</button></div>
+<input type="file" id="f_unit_cam" accept="image/*" capture="environment" style="display:none" onchange="ocrUnit(this,'bd')">
+<input type="file" id="f_unit_file" accept="image/*" style="display:none" onchange="ocrUnit(this,'bd')">
+<img id="prev_unit" class="preview"><div class="small" id="info_unit">Foto no polisi / no lambung unit, atau ketik manual di bawah.</div>
+<input id="bdNoId" placeholder="No Identifikasi (No Polisi / No Lambung)" oninput="tampilUnitBD()">
+<select id="bdPilihUnit" onchange="pilihUnitBD(this.value)"><option value="">— atau pilih dari daftar unit —</option></select>
+<div class="hasil sembunyi" id="infoUnitBD"></div>
+<div class="row"><input id="bdLokasi" placeholder="Lokasi"><input id="bdCostCenter" placeholder="CostCenter"></div>
+<label class="small">Tanggal &amp; Jam BD</label>
+<input type="datetime-local" id="bdTanggal">
+<input id="bdKeterangan" placeholder="Keterangan kerusakan, contoh: Bocor hidrolik boom">
+<button onclick="simpanBD()">Simpan BD</button></div>
+</div>
+<div id="bdRFU" class="sembunyi">
+<div class="card"><h3>🟢 RFU (Ready For Use)</h3>
+<div class="row"><button onclick="f_unitrfu_cam.click()">📷 OCR No Unit</button><button class="btn-file" onclick="f_unitrfu_file.click()">Choose File</button></div>
+<input type="file" id="f_unitrfu_cam" accept="image/*" capture="environment" style="display:none" onchange="ocrUnit(this,'rfu')">
+<input type="file" id="f_unitrfu_file" accept="image/*" style="display:none" onchange="ocrUnit(this,'rfu')">
+<img id="prev_unitrfu" class="preview"><div class="small" id="info_unitrfu">Foto no polisi / no lambung, ketik manual, atau klik unit BD di daftar bawah.</div>
+<input id="rfuNoId" placeholder="No Identifikasi (No Polisi / No Lambung)" oninput="tampilUnitRFU()">
+<div class="hasil sembunyi" id="infoUnitRFU"></div>
+<label class="small">Tanggal &amp; Jam RFU</label>
+<input type="datetime-local" id="rfuTanggal">
+<input id="rfuKeterangan" placeholder="Keterangan RFU (optional), contoh: Ganti seal, test ok">
+<button style="background:linear-gradient(135deg,#16a34a,#22c55e)" onclick="simpanRFU()">Simpan RFU</button></div>
+<div class="card"><h3>Unit Sedang BD, klik untuk RFU</h3><div id="listBDuntukRFU">Memuat...</div></div>
+</div>
+<div id="bdLaporan" class="sembunyi">
+<div class="card"><h3>📄 Laporan BD/RFU per Unit</h3>
+<div class="small">Berapa kali BD, total lama BD, rata-rata, dan BD terlama</div>
+<button onclick="downloadLaporanBDRFU()">⬇ Download Laporan (XLS)</button>
+<div id="listLaporanBDRFU">Memuat...</div></div>
 </div>
 </div>
 
@@ -226,6 +293,7 @@ let token=localStorage.getItem('monic_token')||'',me=JSON.parse(localStorage.get
 let bukti={dashboard:null,plat:null,struk:null},buktiKtp=null;
 let lat="",lng="",fotoData="",alamat="",refDescriptor=null,faceScore=0,isVerified=false,aiSiap=false,jarakSaatIni=99999;
 let xlsItems=[],docAktif=null,itemsAktif=[],itemDipilih=null,filterOpname='semua',qrScanner=null;
+let bdrfuData=[],unitXlsItems=[],filterDash='semua';
 const rp=n=>'Rp '+Math.round(Number(n||0)).toLocaleString('id-ID');
 document.getElementById('in_tanggal').value=new Date().toISOString().slice(0,10);
 function el(id){return document.getElementById(id);}
@@ -240,6 +308,7 @@ function tampilApp(){
   el('avatarUser').textContent=(me.nama||me.username||'?').charAt(0).toUpperCase();
   el('menuUser').style.display=me.role==='admin'?'':'none';
   el('cardUploadOpname').style.display=(me.role==='admin'||me.role==='operator')?'':'none';
+  el('cardUploadUnit').style.display=(me.role==='admin'||me.role==='operator')?'':'none';
   bukaTab('home');apiPost({action:'list'}).then(render).catch(e=>list.innerHTML='Gagal load: '+e.message);
 }
 function bukaTab(nama){
@@ -248,10 +317,11 @@ function bukaTab(nama){
   el('halAbsen').classList.toggle('sembunyi',nama!=='absen');
   el('halKtp').classList.toggle('sembunyi',nama!=='ktp');
   el('halOpname').classList.toggle('sembunyi',nama!=='opname');
+  el('halBdrfu').classList.toggle('sembunyi',nama!=='bdrfu');
   el('halUser').classList.toggle('sembunyi',nama!=='user');
   if(nama!=='opname')stopScan();
   window.scrollTo(0,0);
-  if(nama==='absen')tampilPresensi();if(nama==='user')muatUser();if(nama==='ktp')muatKtp();if(nama==='opname')muatDocs();
+  if(nama==='absen')tampilPresensi();if(nama==='user')muatUser();if(nama==='ktp')muatKtp();if(nama==='opname')muatDocs();if(nama==='bdrfu')muatBDRFU();
 }
 function kompres(file,maksKB,maksSisi,cb){
   const img=new Image(),url=URL.createObjectURL(file);
@@ -523,6 +593,185 @@ async function mulaiScan(){
 async function stopScan(){
   el('btnScan').classList.remove('sembunyi');el('btnStopScan').classList.add('sembunyi');
   if(qrScanner){try{await qrScanner.stop();}catch(e){}}
+}
+// ===== BD / RFU =====
+function sekarangLocal(){
+  const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
+  return d.toISOString().slice(0,16);
+}
+function bukaSubBDRFU(nama){
+  el('bdDash').classList.toggle('sembunyi',nama!=='dash');
+  el('bdInput').classList.toggle('sembunyi',nama!=='bd');
+  el('bdRFU').classList.toggle('sembunyi',nama!=='rfu');
+  el('bdLaporan').classList.toggle('sembunyi',nama!=='laporan');
+  el('subDash').classList.toggle('aktif',nama==='dash');
+  el('subBD').classList.toggle('aktif',nama==='bd');
+  el('subRFU').classList.toggle('aktif',nama==='rfu');
+  el('subLaporan').classList.toggle('aktif',nama==='laporan');
+  if(nama==='bd')el('bdTanggal').value=sekarangLocal();
+  if(nama==='rfu')el('rfuTanggal').value=sekarangLocal();
+  renderBDRFU();
+}
+async function muatBDRFU(){
+  try{bdrfuData=await apiPost({action:'listBDRFU'});renderBDRFU();}
+  catch(e){el('listDashBD').innerHTML='Gagal load: '+e.message;}
+}
+function unitMaster(){return bdrfuData.filter(x=>x.jenis==='MASTER');}
+function unitSedangBD(){return bdrfuData.filter(x=>x.jenis==='BD'&&!x.tanggalRFU);}
+function lamaBDjam(x){return (Date.now()-new Date(x.tanggalBD).getTime())/3600000;}
+function formatDurasi(jam){
+  jam=Math.max(0,Number(jam)||0);
+  const hari=Math.floor(jam/24),sisa=Math.round(jam%24);
+  if(hari>0)return hari+' hari '+sisa+' jam';
+  if(jam>=1)return Math.round(jam)+' jam';
+  return Math.round(jam*60)+' menit';
+}
+function formatTglJam(s){
+  if(!s)return'-';
+  return new Date(s).toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+function renderBDRFU(){
+  const bd=unitSedangBD();
+  const hariIni=new Date().toDateString();
+  el('dashTotal').textContent=bd.length;
+  el('dashHariIni').textContent=bd.filter(x=>new Date(x.tanggalBD).toDateString()===hariIni).length;
+  el('dash1').textContent=bd.filter(x=>lamaBDjam(x)>24).length;
+  el('dash7').textContent=bd.filter(x=>lamaBDjam(x)>24*7).length;
+  el('dash30').textContent=bd.filter(x=>lamaBDjam(x)>24*30).length;
+  let tampil=bd.slice().sort((a,b)=>lamaBDjam(b)-lamaBDjam(a));
+  if(filterDash==='hariini')tampil=tampil.filter(x=>new Date(x.tanggalBD).toDateString()===hariIni);
+  if(filterDash==='1')tampil=tampil.filter(x=>lamaBDjam(x)>24);
+  if(filterDash==='7')tampil=tampil.filter(x=>lamaBDjam(x)>24*7);
+  if(filterDash==='30')tampil=tampil.filter(x=>lamaBDjam(x)>24*30);
+  el('judulDashList').textContent={semua:'Unit Sedang BD',hariini:'BD Hari Ini','1':'BD Lebih dari 1 Hari','7':'BD Lebih dari 7 Hari','30':'BD Lebih dari 30 Hari'}[filterDash];
+  el('listDashBD').innerHTML=tampil.map(x=>`<div class="op-item selisih"><b>${x.noIdentifikasi}</b> • ${x.namaAset}<br>
+    <span class="small">${x.lokasi} • ${x.costCenter} • BD sejak ${formatTglJam(x.tanggalBD)}</span><br>
+    Sudah BD <b class="diff-minus">${formatDurasi(lamaBDjam(x))}</b> • ${x.ketKerusakan}</div>`).join('')
+    ||'<div class="small">Tidak ada unit di kategori ini 🎉</div>';
+  el('listBDuntukRFU').innerHTML=bd.slice().sort((a,b)=>lamaBDjam(b)-lamaBDjam(a)).map(x=>
+    `<div class="op-item selisih" onclick="pilihRFU('${x.noIdentifikasi}')"><b>${x.noIdentifikasi}</b> • ${x.namaAset}<br>
+    <span class="small">${x.lokasi} • BD sejak ${formatTglJam(x.tanggalBD)} • ${formatDurasi(lamaBDjam(x))}</span><br>${x.ketKerusakan}</div>`).join('')
+    ||'<div class="small">Tidak ada unit BD 🎉</div>';
+  el('bdPilihUnit').innerHTML='<option value="">— atau pilih dari daftar unit —</option>'+
+    unitMaster().map(x=>`<option value="${x.noIdentifikasi}">${x.noIdentifikasi} • ${x.namaAset}</option>`).join('');
+  renderLaporanBDRFU();
+}
+function filterDashboard(f){filterDash=f;renderBDRFU();}
+function bacaXlsUnit(input){
+  const f=input.files[0];if(!f)return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      const wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'});
+      const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''});
+      unitXlsItems=rows.map(r=>({
+        noIdentifikasi:String(ambilKolom(r,'no identifikasi')).trim(),
+        namaAset:String(ambilKolom(r,'nama aset')).trim(),
+        lokasi:String(ambilKolom(r,'lokasi')).trim(),
+        costCenter:String(ambilKolom(r,'costcenter')||ambilKolom(r,'cost center')).trim()
+      })).filter(x=>x.noIdentifikasi);
+      if(!unitXlsItems.length)throw new Error('Tidak terbaca. Cek judul kolom: No Identifikasi, Nama Aset, Lokasi, CostCenter');
+      el('previewUnit').innerHTML='<div class="hasil">Terbaca <b>'+unitXlsItems.length+' unit</b></div>';
+      el('btnUploadUnit').classList.remove('sembunyi');
+    }catch(err){el('previewUnit').innerHTML='<div class="hasil" style="background:#fef2f2">Gagal: '+err.message+'</div>';}
+  };
+  reader.readAsArrayBuffer(f);
+}
+async function uploadUnit(){
+  try{
+    const r=await apiPost({action:'uploadUnit',items:unitXlsItems});
+    alert('Upload selesai: '+r.baru+' unit baru, '+r.update+' unit diperbarui');
+    unitXlsItems=[];el('fileUnit').value='';el('previewUnit').innerHTML='';el('btnUploadUnit').classList.add('sembunyi');
+    muatBDRFU();
+  }catch(e){alert('Upload gagal: '+e.message);}
+}
+function cariUnit(noId){
+  return unitMaster().find(x=>x.noIdentifikasi.toLowerCase()===String(noId).trim().toLowerCase());
+}
+function pilihUnitBD(noId){if(noId){el('bdNoId').value=noId;tampilUnitBD();}}
+function tampilUnitBD(){
+  const noId=el('bdNoId').value.trim();
+  const unit=cariUnit(noId);
+  if(!noId||!unit){el('infoUnitBD').classList.add('sembunyi');return;}
+  const bd=unitSedangBD().find(x=>x.noIdentifikasi.toLowerCase()===unit.noIdentifikasi.toLowerCase());
+  el('infoUnitBD').classList.remove('sembunyi');
+  el('infoUnitBD').innerHTML='<b>'+unit.noIdentifikasi+'</b> • '+unit.namaAset+'<br>'+unit.lokasi+' • '+unit.costCenter+
+    (bd?'<br><span class="diff-minus">⚠️ Unit ini masih BD sejak '+formatTglJam(bd.tanggalBD)+': '+bd.ketKerusakan+'</span>':'<br><span class="diff-nol">Status RFU, siap dicatat BD</span>');
+  el('bdLokasi').value=unit.lokasi;el('bdCostCenter').value=unit.costCenter;
+}
+function pilihRFU(noId){el('rfuNoId').value=noId;el('rfuTanggal').value=sekarangLocal();tampilUnitRFU();window.scrollTo(0,0);}
+function tampilUnitRFU(){
+  const noId=el('rfuNoId').value.trim();
+  const bd=unitSedangBD().find(x=>x.noIdentifikasi.toLowerCase()===noId.toLowerCase());
+  if(!noId){el('infoUnitRFU').classList.add('sembunyi');return;}
+  el('infoUnitRFU').classList.remove('sembunyi');
+  el('infoUnitRFU').innerHTML=bd?
+    '<b>'+bd.noIdentifikasi+'</b> • '+bd.namaAset+'<br>'+bd.lokasi+' • '+bd.costCenter+
+    '<br>BD sejak <b>'+formatTglJam(bd.tanggalBD)+'</b> ('+formatDurasi(lamaBDjam(bd))+')<br>Kerusakan: '+bd.ketKerusakan:
+    '<span class="diff-minus">Unit '+noId+' tidak sedang BD, statusnya RFU</span>';
+}
+function ocrUnit(input,tujuan){
+  const f=input.files[0];if(!f)return;
+  const info=el(tujuan==='bd'?'info_unit':'info_unitrfu'),prev=el(tujuan==='bd'?'prev_unit':'prev_unitrfu');
+  kompres(f,700,2200,async function(foto){
+    prev.src=foto.dataUrl;prev.style.display='block';
+    info.textContent='Membaca No Identifikasi dengan Gemini...';
+    try{
+      const r=await apiPost({action:'ocr',jenis:'unit',base64:foto.base64,mime:foto.mime});
+      if(!r.noIdentifikasi)throw new Error('No Identifikasi tidak terbaca, ketik manual aja');
+      info.textContent='Terbaca: '+r.noIdentifikasi;
+      if(tujuan==='bd'){el('bdNoId').value=r.noIdentifikasi;tampilUnitBD();}
+      else{el('rfuNoId').value=r.noIdentifikasi;tampilUnitRFU();}
+    }catch(e){info.textContent='OCR gagal: '+e.message;}
+  });
+}
+async function simpanBD(){
+  try{
+    bdrfuData=await apiPost({action:'inputBD',noIdentifikasi:el('bdNoId').value.trim(),
+      lokasi:el('bdLokasi').value,costCenter:el('bdCostCenter').value,
+      tanggalBD:el('bdTanggal').value,ketKerusakan:el('bdKeterangan').value.trim()});
+    alert('BD tersimpan: '+el('bdNoId').value);
+    el('bdNoId').value='';el('bdKeterangan').value='';el('infoUnitBD').classList.add('sembunyi');
+    bukaSubBDRFU('dash');
+  }catch(e){alert('Gagal: '+e.message);}
+}
+async function simpanRFU(){
+  try{
+    const noId=el('rfuNoId').value.trim();
+    bdrfuData=await apiPost({action:'inputRFU',noIdentifikasi:noId,
+      tanggalRFU:el('rfuTanggal').value,ketRFU:el('rfuKeterangan').value.trim()});
+    const selesai=bdrfuData.filter(x=>x.jenis==='BD'&&x.noIdentifikasi.toLowerCase()===noId.toLowerCase()&&x.tanggalRFU)
+      .sort((a,b)=>new Date(b.tanggalRFU)-new Date(a.tanggalRFU))[0];
+    alert('RFU tersimpan: '+noId+(selesai?'\nLama BD: '+formatDurasi(selesai.durasiJam):''));
+    el('rfuNoId').value='';el('rfuKeterangan').value='';el('infoUnitRFU').classList.add('sembunyi');
+    bukaSubBDRFU('dash');
+  }catch(e){alert('Gagal: '+e.message);}
+}
+function laporanBDRFU(){
+  return unitMaster().map(u=>{
+    const riwayat=bdrfuData.filter(x=>x.jenis==='BD'&&x.noIdentifikasi.toLowerCase()===u.noIdentifikasi.toLowerCase());
+    const selesai=riwayat.filter(x=>x.tanggalRFU);
+    const totalJam=selesai.reduce((s,x)=>s+(Number(x.durasiJam)||0),0);
+    const sedang=riwayat.find(x=>!x.tanggalRFU);
+    return{noIdentifikasi:u.noIdentifikasi,namaAset:u.namaAset,lokasi:u.lokasi,costCenter:u.costCenter,
+      status:sedang?'BD':'RFU',kaliBD:riwayat.length,totalJam:Math.round(totalJam*100)/100,
+      rataJam:selesai.length?Math.round(totalJam/selesai.length*100)/100:0,
+      terlamaJam:selesai.length?Math.max.apply(null,selesai.map(x=>Number(x.durasiJam)||0)):0};
+  }).sort((a,b)=>b.kaliBD-a.kaliBD);
+}
+function renderLaporanBDRFU(){
+  el('listLaporanBDRFU').innerHTML=laporanBDRFU().map(x=>
+    `<div class="op-item ${x.status==='BD'?'selisih':'sudah'}"><b>${x.noIdentifikasi}</b> • ${x.namaAset} <span class="badge">${x.status}</span><br>
+    <span class="small">${x.lokasi} • ${x.costCenter}</span><br>
+    BD <b>${x.kaliBD}x</b> • Total lama BD <b>${formatDurasi(x.totalJam)}</b> • Rata-rata <b>${formatDurasi(x.rataJam)}</b> • Terlama <b>${formatDurasi(x.terlamaJam)}</b></div>`).join('')
+    ||'<div class="small">Belum ada data unit. Upload XLS dulu.</div>';
+}
+function downloadLaporanBDRFU(){
+  const rows=laporanBDRFU().map(x=>({'No Identifikasi':x.noIdentifikasi,'Nama Aset':x.namaAset,'Lokasi':x.lokasi,
+    'CostCenter':x.costCenter,'Status':x.status,'Berapa Kali BD':x.kaliBD,
+    'Total Lama BD (Jam)':x.totalJam,'Total Lama BD':formatDurasi(x.totalJam),
+    'Rata-rata BD (Jam)':x.rataJam,'BD Terlama (Jam)':x.terlamaJam}));
+  downloadXls(rows,'Laporan_BDRFU.xls');
 }
 function updateJam(){const d=new Date();el('jam').innerText=d.toLocaleTimeString('id-ID');el('tgl').innerText=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}setInterval(updateJam,1000);updateJam();
 function hitungJarak(a,b,c,d){const R=6371000,dl=(c-a)*Math.PI/180,dn=(d-b)*Math.PI/180;const x=Math.sin(dl/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dn/2)**2;return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}

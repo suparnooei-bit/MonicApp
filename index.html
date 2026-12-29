@@ -222,11 +222,6 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 <button id="subLaporan" onclick="bukaSubBDRFU('laporan')">📄 Laporan</button>
 </div>
 <div id="bdDash">
-<div class="card" id="cardUploadUnit"><h3>Upload Data Unit (XLS)</h3>
-<div class="small">Format kolom: No Identifikasi, Nama Aset, Lokasi, CostCenter</div>
-<input type="file" id="fileUnit" accept=".xls,.xlsx" onchange="bacaXlsUnit(this)">
-<div id="previewUnit"></div>
-<button id="btnUploadUnit" class="sembunyi" onclick="uploadUnit()">Upload Data Unit</button></div>
 <div class="card"><h3>Dashboard Unit BD</h3>
 <div class="dash-grid">
 <div class="dash-box" style="background:linear-gradient(135deg,#dc2626,#f43f5e)" onclick="filterDashboard('semua')"><b id="dashTotal">0</b><span>Total Unit BD</span></div>
@@ -268,6 +263,11 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 <div class="card"><h3>Unit Sedang BD, klik untuk RFU</h3><div id="listBDuntukRFU">Memuat...</div></div>
 </div>
 <div id="bdLaporan" class="sembunyi">
+<div class="card" id="cardUploadUnit"><h3>Upload Data Unit (XLS)</h3>
+<div class="small">Format kolom: No Identifikasi, Nama Aset, Lokasi, CostCenter</div>
+<input type="file" id="fileUnit" accept=".xls,.xlsx" onchange="bacaXlsUnit(this)">
+<div id="previewUnit"></div>
+<button id="btnUploadUnit" class="sembunyi" onclick="uploadUnit()">Upload Data Unit</button></div>
 <div class="card"><h3>📄 Laporan BD/RFU per Unit</h3>
 <div class="small">Berapa kali BD, total lama BD, rata-rata, dan BD terlama</div>
 <button onclick="downloadLaporanBDRFU()">⬇ Download Laporan (XLS)</button>

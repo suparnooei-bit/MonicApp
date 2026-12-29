@@ -270,7 +270,19 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 <button id="btnUploadUnit" class="sembunyi" onclick="uploadUnit()">Upload Data Unit</button></div>
 <div class="card"><h3>📄 Laporan BD/RFU per Unit</h3>
 <div class="small">Berapa kali BD, total lama BD, rata-rata, dan BD terlama</div>
-<button onclick="downloadLaporanBDRFU()">⬇ Download Laporan (XLS)</button>
+<select id="filterStatusUnit" onchange="renderLaporanBDRFU()">
+<option value="">Semua Status</option><option value="BD">Status BD</option><option value="RFU">Status RFU</option>
+</select>
+<div class="row">
+<select id="filterLokasiUnit" onchange="renderLaporanBDRFU()"><option value="">Semua Lokasi</option></select>
+<select id="filterCostCenterUnit" onchange="renderLaporanBDRFU()"><option value="">Semua CostCenter</option></select>
+</div>
+<div class="row">
+<input id="filterKodeUnit" placeholder="Filter Kode Identifikasi, contoh DT-001" oninput="renderLaporanBDRFU()">
+<input id="filterKeteranganBD" placeholder="Filter Keterangan BD, contoh hose" oninput="renderLaporanBDRFU()">
+</div>
+<div class="small" id="infoFilterLaporan"></div>
+<button onclick="downloadLaporanBDRFU()">⬇ Download Laporan Sesuai Filter (XLS)</button>
 <div id="listLaporanBDRFU">Memuat...</div></div>
 </div>
 </div>
@@ -756,21 +768,43 @@ function laporanBDRFU(){
     return{noIdentifikasi:u.noIdentifikasi,namaAset:u.namaAset,lokasi:u.lokasi,costCenter:u.costCenter,
       status:sedang?'BD':'RFU',kaliBD:riwayat.length,totalJam:Math.round(totalJam*100)/100,
       rataJam:selesai.length?Math.round(totalJam/selesai.length*100)/100:0,
-      terlamaJam:selesai.length?Math.max.apply(null,selesai.map(x=>Number(x.durasiJam)||0)):0};
+      terlamaJam:selesai.length?Math.max.apply(null,selesai.map(x=>Number(x.durasiJam)||0)):0,
+      keteranganBD:riwayat.map(x=>x.ketKerusakan).filter(Boolean).join(' | ')};
   }).sort((a,b)=>b.kaliBD-a.kaliBD);
 }
+function isiFilterLaporan(){
+  const lokasi=[...new Set(unitMaster().map(x=>x.lokasi).filter(Boolean))].sort();
+  const cc=[...new Set(unitMaster().map(x=>x.costCenter).filter(Boolean))].sort();
+  const lokTerpilih=el('filterLokasiUnit').value,ccTerpilih=el('filterCostCenterUnit').value;
+  el('filterLokasiUnit').innerHTML='<option value="">Semua Lokasi</option>'+lokasi.map(x=>`<option value="${x}">${x}</option>`).join('');
+  el('filterCostCenterUnit').innerHTML='<option value="">Semua CostCenter</option>'+cc.map(x=>`<option value="${x}">${x}</option>`).join('');
+  el('filterLokasiUnit').value=lokTerpilih;el('filterCostCenterUnit').value=ccTerpilih;
+}
+function laporanTerfilter(){
+  const status=el('filterStatusUnit').value,lokasi=el('filterLokasiUnit').value,cc=el('filterCostCenterUnit').value;
+  const kode=el('filterKodeUnit').value.trim().toLowerCase();
+  const ket=el('filterKeteranganBD').value.trim().toLowerCase();
+  return laporanBDRFU().filter(x=>
+    (!status||x.status===status)&&(!lokasi||x.lokasi===lokasi)&&(!cc||x.costCenter===cc)&&
+    (!kode||x.noIdentifikasi.toLowerCase().includes(kode))&&
+    (!ket||x.keteranganBD.toLowerCase().includes(ket)));
+}
 function renderLaporanBDRFU(){
-  el('listLaporanBDRFU').innerHTML=laporanBDRFU().map(x=>
+  isiFilterLaporan();
+  const data=laporanTerfilter();
+  el('infoFilterLaporan').textContent='Menampilkan '+data.length+' unit sesuai filter';
+  el('listLaporanBDRFU').innerHTML=data.map(x=>
     `<div class="op-item ${x.status==='BD'?'selisih':'sudah'}"><b>${x.noIdentifikasi}</b> • ${x.namaAset} <span class="badge">${x.status}</span><br>
     <span class="small">${x.lokasi} • ${x.costCenter}</span><br>
-    BD <b>${x.kaliBD}x</b> • Total lama BD <b>${formatDurasi(x.totalJam)}</b> • Rata-rata <b>${formatDurasi(x.rataJam)}</b> • Terlama <b>${formatDurasi(x.terlamaJam)}</b></div>`).join('')
-    ||'<div class="small">Belum ada data unit. Upload XLS dulu.</div>';
+    BD <b>${x.kaliBD}x</b> • Total lama BD <b>${formatDurasi(x.totalJam)}</b> • Rata-rata <b>${formatDurasi(x.rataJam)}</b> • Terlama <b>${formatDurasi(x.terlamaJam)}</b>
+    ${x.keteranganBD?'<br><span class="small">Keterangan BD: '+x.keteranganBD+'</span>':''}</div>`).join('')
+    ||'<div class="small">Tidak ada unit sesuai filter ini</div>';
 }
 function downloadLaporanBDRFU(){
-  const rows=laporanBDRFU().map(x=>({'No Identifikasi':x.noIdentifikasi,'Nama Aset':x.namaAset,'Lokasi':x.lokasi,
+  const rows=laporanTerfilter().map(x=>({'No Identifikasi':x.noIdentifikasi,'Nama Aset':x.namaAset,'Lokasi':x.lokasi,
     'CostCenter':x.costCenter,'Status':x.status,'Berapa Kali BD':x.kaliBD,
     'Total Lama BD (Jam)':x.totalJam,'Total Lama BD':formatDurasi(x.totalJam),
-    'Rata-rata BD (Jam)':x.rataJam,'BD Terlama (Jam)':x.terlamaJam}));
+    'Rata-rata BD (Jam)':x.rataJam,'BD Terlama (Jam)':x.terlamaJam,'Keterangan BD':x.keteranganBD}));
   downloadXls(rows,'Laporan_BDRFU.xls');
 }
 function updateJam(){const d=new Date();el('jam').innerText=d.toLocaleTimeString('id-ID');el('tgl').innerText=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}setInterval(updateJam,1000);updateJam();

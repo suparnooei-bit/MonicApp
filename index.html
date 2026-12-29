@@ -5,6 +5,8 @@
 <link rel="apple-touch-icon" href="logo.png">
 <title>MonicApp</title>
 <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
 body{font-family:system-ui,sans-serif;background:#eef4ff;margin:0;padding:0 16px 24px;color:#222}
 .card{background:#fff;border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-top:4px solid #2563eb}
@@ -54,6 +56,16 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 #kotakAlasan{display:none;background:#fff3cd;border:1px solid #f59e0b;padding:12px;border-radius:12px;margin-bottom:12px}
 #jarakText{text-align:center;font-size:13px;font-weight:bold}
 #statusHariIni{text-align:center;font-weight:bold;font-size:13px;margin:8px 0;padding:8px;border-radius:8px;background:#e0e7ff}
+.doc{border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin:8px 0;cursor:pointer;background:#f8fafc}
+.doc:active{background:#dbeafe}.progress{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:6px 0}
+.progress div{height:100%;background:#22c55e}
+.op-item{border-top:1px solid #eee;padding:10px 8px;font-size:14px;cursor:pointer;border-radius:8px}
+.op-item.sudah{background:#f0fdf4}.op-item.selisih{background:#fef2f2}.op-item.aktif{outline:2px solid #2563eb;background:#eff6ff}
+.diff-minus{color:#dc2626;font-weight:800}.diff-plus{color:#ea580c;font-weight:800}.diff-nol{color:#16a34a;font-weight:800}
+#qrReader{width:100%;border-radius:12px;overflow:hidden;margin:8px 0}
+.filter-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.filter-row button{background:#dbeafe;color:#2563eb;padding:8px 4px;font-size:12px}
+.filter-row button.aktif{background:#2563eb;color:#fff}
 </style></head><body>
 <div id="boxLogin" style="padding-top:24px"><div class="card"><img src="logo.png" alt="MonicApp" class="logo-login"><h3 style="text-align:center">Login</h3>
 <input id="username" placeholder="Username"><input id="password" type="password" placeholder="Password">
@@ -73,7 +85,7 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 <button class="menu" onclick="bukaTab('absen')"><div class="icon i-hijau">🤳</div><b>Presensi</b></button>
 <button class="menu" id="menuUser" onclick="bukaTab('user')"><div class="icon i-ungu">👥</div><b>User Management</b></button>
 <button class="menu" onclick="bukaTab('ktp')"><div class="icon i-abu">🪪</div><b>Input KTP</b></button>
-<button class="menu" disabled><div class="icon i-oranye">🧰</div><b>Modul Baru</b></button>
+<button class="menu" onclick="bukaTab('opname')"><div class="icon i-oranye">📦</div><b>Stock Opname</b></button>
 <button class="menu" disabled><div class="icon i-merah">🚗</div><b>Modul Baru</b></button>
 <button class="menu" disabled><div class="icon i-teal">📋</div><b>Modul Baru</b></button>
 <button class="menu" disabled><div class="icon i-pink">⚙️</div><b>Modul Baru</b></button>
@@ -142,6 +154,45 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 <button id="btnSimpanKtp" onclick="simpanKtp()">Simpan ke Master Karyawan</button></div>
 <div class="card"><h3>Master Karyawan</h3><div id="listKtp">Memuat...</div></div></div>
 
+<div id="halOpname" class="sembunyi">
+<button class="btn-back" onclick="bukaTab('home')">← Menu</button>
+<h2 style="padding:12px 0 0">📦 Stock Opname</h2>
+<p class="small">Upload XLS, dokumen dibuat otomatis per Perusahaan + Warehouse, counting fisik scan QR kartu stock</p>
+
+<div id="opDaftar">
+<div class="card" id="cardUploadOpname"><h3>Upload Data Opname (XLS)</h3>
+<div class="small">Format kolom: Perusahaan, Warehouse, No Item, Material ID, Deskripsi, Qty Buku</div>
+<input type="file" id="fileXls" accept=".xls,.xlsx" onchange="bacaXls(this)">
+<div id="previewXls"></div>
+<button id="btnUploadOpname" class="sembunyi" onclick="uploadOpname()">Buat Dokumen &amp; Upload</button></div>
+<div class="card"><h3>Dokumen Stock Opname</h3><div id="listDocs">Memuat...</div></div>
+</div>
+
+<div id="opDetail" class="sembunyi">
+<button class="btn-back" onclick="tutupDokumen()">← Daftar Dokumen</button>
+<div class="card" style="margin-top:12px"><h3 id="judulDoc">-</h3>
+<div class="small" id="infoDoc"></div>
+<div class="progress"><div id="progressDoc" style="width:0%"></div></div>
+<div class="small" id="progressText"></div>
+<button id="btnScan" onclick="mulaiScan()">📷 Scan QR Kartu Stock</button>
+<button id="btnStopScan" class="sembunyi" style="background:#ef4444" onclick="stopScan()">⏹ Stop Scan</button>
+<div id="qrReader"></div>
+<input id="cariItem" placeholder="Cari manual: Material ID / Deskripsi" oninput="renderItems()">
+<div class="filter-row">
+<button id="fltSemua" class="aktif" onclick="setFilter('semua')">Semua</button>
+<button id="fltBelum" onclick="setFilter('belum')">Belum Dihitung</button>
+<button id="fltSelisih" onclick="setFilter('selisih')">Selisih</button>
+</div></div>
+
+<div class="card sembunyi" id="cardCounting"><h3>Counting Fisik</h3>
+<div class="hasil" id="infoCounting"></div>
+<input type="number" step="any" id="qtyFisik" placeholder="Qty Fisik hasil hitung" inputmode="decimal">
+<button id="btnSimpanCounting" onclick="simpanCounting()">Simpan Counting</button></div>
+
+<div class="card"><h3>Daftar Item</h3><div id="listItems">Memuat...</div></div>
+</div>
+</div>
+
 <div id="halUser" class="sembunyi">
 <button class="btn-back" onclick="bukaTab('home')">← Menu</button>
 <h2 style="padding:12px 0 0">👤 User Management</h2>
@@ -159,6 +210,7 @@ const LAT_KANTOR=0.474270,LNG_KANTOR=101.417948,RADIUS_MAX=200;
 let token=localStorage.getItem('monic_token')||'',me=JSON.parse(localStorage.getItem('monic_me')||'null');
 let bukti={dashboard:null,plat:null,struk:null},buktiKtp=null;
 let lat="",lng="",fotoData="",alamat="",refDescriptor=null,faceScore=0,isVerified=false,aiSiap=false,jarakSaatIni=99999;
+let xlsItems=[],docAktif=null,itemsAktif=[],itemDipilih=null,filterOpname='semua',qrScanner=null;
 const rp=n=>'Rp '+Math.round(Number(n||0)).toLocaleString('id-ID');
 document.getElementById('in_tanggal').value=new Date().toISOString().slice(0,10);
 function el(id){return document.getElementById(id);}
@@ -172,6 +224,7 @@ function tampilApp(){
   el('namaHi').textContent=me.nama||me.username;
   el('avatarUser').textContent=(me.nama||me.username||'?').charAt(0).toUpperCase();
   el('menuUser').style.display=me.role==='admin'?'':'none';
+  el('cardUploadOpname').style.display=(me.role==='admin'||me.role==='operator')?'':'none';
   bukaTab('home');apiPost({action:'list'}).then(render).catch(e=>list.innerHTML='Gagal load: '+e.message);
 }
 function bukaTab(nama){
@@ -179,9 +232,11 @@ function bukaTab(nama){
   el('halBbm').classList.toggle('sembunyi',nama!=='bbm');
   el('halAbsen').classList.toggle('sembunyi',nama!=='absen');
   el('halKtp').classList.toggle('sembunyi',nama!=='ktp');
+  el('halOpname').classList.toggle('sembunyi',nama!=='opname');
   el('halUser').classList.toggle('sembunyi',nama!=='user');
+  if(nama!=='opname')stopScan();
   window.scrollTo(0,0);
-  if(nama==='absen')tampilPresensi();if(nama==='user')muatUser();if(nama==='ktp')muatKtp();
+  if(nama==='absen')tampilPresensi();if(nama==='user')muatUser();if(nama==='ktp')muatKtp();if(nama==='opname')muatDocs();
 }
 function kompres(file,maksKB,maksSisi,cb){
   const img=new Image(),url=URL.createObjectURL(file);
@@ -261,6 +316,143 @@ function renderKtp(d){
   <span class="small">${x['Tempat Lahir']||''}, ${x['Tanggal Lahir']||''} • ${x['Jenis Kelamin']||''}<br>
   ${x.Alamat||''} RT ${x.RT||'-'}/RW ${x.RW||'-'}, ${x['Kel/Desa']||''}, ${x.Kecamatan||''}, ${x['Kab/Kota']||''}</span><br>
   <span class="small">${x['Foto KTP']?'<a href="'+x['Foto KTP']+'" target="_blank">Foto KTP</a>':''}</span></div>`).join('')||'<div class="small">Belum ada data</div>';
+}
+// ===== STOCK OPNAME =====
+function ambilKolom(row,nama){
+  for(const k in row){if(k.trim().toLowerCase()===nama)return row[k];}
+  return '';
+}
+function bacaXls(input){
+  const f=input.files[0];if(!f)return;
+  el('previewXls').innerHTML='<div class="small">Membaca file...</div>';
+  const reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      const wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'});
+      const ws=wb.Sheets[wb.SheetNames[0]];
+      const rows=XLSX.utils.sheet_to_json(ws,{defval:''});
+      xlsItems=rows.map(r=>({
+        perusahaan:String(ambilKolom(r,'perusahaan')).trim(),
+        warehouse:String(ambilKolom(r,'warehouse')).trim(),
+        noItem:ambilKolom(r,'no item'),
+        materialId:String(ambilKolom(r,'material id')).trim(),
+        deskripsi:String(ambilKolom(r,'deskripsi')).trim(),
+        qtyBuku:Number(String(ambilKolom(r,'qty buku')).replace(/,/g,''))||0
+      })).filter(x=>x.materialId);
+      if(!xlsItems.length)throw new Error('Tidak ada data terbaca. Cek judul kolom: Perusahaan, Warehouse, No Item, Material ID, Deskripsi, Qty Buku');
+      const grup={};
+      xlsItems.forEach(x=>{const k=x.perusahaan+' • '+x.warehouse;grup[k]=(grup[k]||0)+1;});
+      el('previewXls').innerHTML='<div class="hasil">Terbaca <b>'+xlsItems.length+' item</b>, akan jadi '+Object.keys(grup).length+' dokumen:<br>'+
+        Object.keys(grup).map(k=>'• '+k+': <b>'+grup[k]+' item</b>').join('<br>')+'</div>';
+      el('btnUploadOpname').classList.remove('sembunyi');
+    }catch(err){el('previewXls').innerHTML='<div class="hasil" style="background:#fef2f2">Gagal baca XLS: '+err.message+'</div>';}
+  };
+  reader.readAsArrayBuffer(f);
+}
+async function uploadOpname(){
+  if(!xlsItems.length)return alert('Pilih file XLS dulu');
+  el('btnUploadOpname').disabled=true;el('btnUploadOpname').textContent='Mengupload...';
+  try{
+    const hasil=await apiPost({action:'uploadOpname',items:xlsItems});
+    alert('Berhasil dibuat:\n'+hasil.map(h=>h.noDokumen+' • '+h.perusahaan+' • '+h.warehouse+' • '+h.jumlahItem+' item').join('\n'));
+    xlsItems=[];el('fileXls').value='';el('previewXls').innerHTML='';el('btnUploadOpname').classList.add('sembunyi');
+    muatDocs();
+  }catch(e){alert('Upload gagal: '+e.message);}
+  el('btnUploadOpname').disabled=false;el('btnUploadOpname').textContent='Buat Dokumen & Upload';
+}
+async function muatDocs(){
+  try{
+    const docs=await apiPost({action:'listOpnameDocs'});
+    el('listDocs').innerHTML=docs.map(d=>{
+      const persen=d.jumlahItem?Math.round(d.sudah/d.jumlahItem*100):0;
+      return `<div class="doc" onclick='bukaDokumen(${JSON.stringify(d)})'>
+      <b>${d.noDokumen}</b> <span class="badge">${d.perusahaan}</span> <span class="badge">${d.warehouse}</span><br>
+      <span class="small">Upload ${d.tanggalUpload} • ${d.jumlahItem} item • Selisih ${d.selisih} item</span>
+      <div class="progress"><div style="width:${persen}%"></div></div>
+      <span class="small">Sudah dihitung ${d.sudah} dari ${d.jumlahItem} (${persen}%)</span></div>`;
+    }).join('')||'<div class="small">Belum ada dokumen. Upload XLS dulu.</div>';
+  }catch(e){el('listDocs').innerHTML='Gagal load: '+e.message;}
+}
+async function bukaDokumen(doc){
+  docAktif=doc;itemDipilih=null;el('cardCounting').classList.add('sembunyi');el('cariItem').value='';
+  el('opDaftar').classList.add('sembunyi');el('opDetail').classList.remove('sembunyi');
+  el('judulDoc').textContent=doc.noDokumen;
+  el('infoDoc').textContent=doc.perusahaan+' • '+doc.warehouse;
+  el('listItems').innerHTML='Memuat...';
+  try{itemsAktif=await apiPost({action:'listOpnameItems',noDokumen:doc.noDokumen});renderItems();}
+  catch(e){el('listItems').innerHTML='Gagal load: '+e.message;}
+}
+function tutupDokumen(){stopScan();el('opDetail').classList.add('sembunyi');el('opDaftar').classList.remove('sembunyi');muatDocs();}
+function setFilter(f){
+  filterOpname=f;
+  el('fltSemua').classList.toggle('aktif',f==='semua');
+  el('fltBelum').classList.toggle('aktif',f==='belum');
+  el('fltSelisih').classList.toggle('aktif',f==='selisih');
+  renderItems();
+}
+function renderItems(){
+  const sudah=itemsAktif.filter(x=>x.status==='Sudah').length;
+  const persen=itemsAktif.length?Math.round(sudah/itemsAktif.length*100):0;
+  el('progressDoc').style.width=persen+'%';
+  el('progressText').textContent='Sudah dihitung '+sudah+' dari '+itemsAktif.length+' item ('+persen+'%)';
+  const cari=el('cariItem').value.trim().toLowerCase();
+  let tampil=itemsAktif.filter(x=>{
+    if(filterOpname==='belum'&&x.status==='Sudah')return false;
+    if(filterOpname==='selisih'&&!(x.status==='Sudah'&&Number(x.difference)!==0))return false;
+    if(cari&&!(String(x.materialId).toLowerCase().includes(cari)||String(x.deskripsi).toLowerCase().includes(cari)))return false;
+    return true;
+  });
+  el('listItems').innerHTML=tampil.map(x=>{
+    const diff=Number(x.difference);
+    const kelas=x.status!=='Sudah'?'':(diff!==0?'selisih':'sudah');
+    const aktif=itemDipilih&&itemDipilih.materialId===x.materialId?' aktif':'';
+    const diffHtml=x.status!=='Sudah'?'<span class="small">Belum dihitung</span>':
+      'Fisik <b>'+x.qtyFisik+'</b> • Difference <span class="'+(diff<0?'diff-minus':diff>0?'diff-plus':'diff-nol')+'">'+(diff>0?'+':'')+diff+'</span>'+(x.dihitungOleh?' <span class="small">oleh '+x.dihitungOleh+'</span>':'');
+    return `<div class="op-item ${kelas}${aktif}" id="item-${x.materialId}" onclick='pilihItem(${JSON.stringify(x.materialId)})'>
+    <b>${x.noItem}. ${x.materialId}</b> • ${x.deskripsi}<br>
+    Qty Buku <b>${x.qtyBuku}</b> • ${diffHtml}</div>`;
+  }).join('')||'<div class="small">Tidak ada item</div>';
+}
+function pilihItem(materialId){
+  const x=itemsAktif.find(i=>String(i.materialId)===String(materialId));
+  if(!x){alert('Material ID '+materialId+' tidak ada di dokumen '+docAktif.noDokumen);return;}
+  itemDipilih=x;
+  el('cardCounting').classList.remove('sembunyi');
+  el('infoCounting').innerHTML='Material ID: <b>'+x.materialId+'</b><br>'+x.deskripsi+'<br>Qty Buku: <b>'+x.qtyBuku+'</b>'+(x.status==='Sudah'?'<br>Sudah dihitung: Fisik <b>'+x.qtyFisik+'</b>, scan/isi lagi untuk koreksi':'');
+  el('qtyFisik').value=x.status==='Sudah'?x.qtyFisik:'';
+  renderItems();
+  el('cardCounting').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>el('qtyFisik').focus(),300);
+}
+async function simpanCounting(){
+  if(!itemDipilih)return alert('Scan QR atau pilih item dulu');
+  if(el('qtyFisik').value==='')return alert('Isi Qty Fisik dulu');
+  el('btnSimpanCounting').disabled=true;el('btnSimpanCounting').textContent='Menyimpan...';
+  try{
+    const r=await apiPost({action:'simpanCounting',noDokumen:docAktif.noDokumen,materialId:itemDipilih.materialId,qtyFisik:Number(el('qtyFisik').value)});
+    const x=itemsAktif.find(i=>i.materialId===r.materialId);
+    if(x){x.qtyFisik=r.qtyFisik;x.difference=r.difference;x.status='Sudah';x.dihitungOleh=me.nama||me.username;}
+    alert('Tersimpan: '+r.materialId+'\nQty Buku '+r.qtyBuku+', Fisik '+r.qtyFisik+', Difference '+(r.difference>0?'+':'')+r.difference);
+    itemDipilih=null;el('cardCounting').classList.add('sembunyi');renderItems();
+  }catch(e){alert('Gagal: '+e.message);}
+  el('btnSimpanCounting').disabled=false;el('btnSimpanCounting').textContent='Simpan Counting';
+}
+async function mulaiScan(){
+  try{
+    if(!qrScanner)qrScanner=new Html5Qrcode('qrReader');
+    el('btnScan').classList.add('sembunyi');el('btnStopScan').classList.remove('sembunyi');
+    await qrScanner.start({facingMode:'environment'},{fps:10,qrbox:{width:240,height:240}},
+      function(teks){
+        stopScan();
+        let materialId=String(teks).trim();
+        try{const j=JSON.parse(materialId);materialId=j.materialId||j.material_id||j.id||materialId;}catch(e){}
+        pilihItem(materialId);
+      },function(){});
+  }catch(e){alert('Kamera gagal: '+e.message+'\nPakai cari manual aja bro.');stopScan();}
+}
+async function stopScan(){
+  el('btnScan').classList.remove('sembunyi');el('btnStopScan').classList.add('sembunyi');
+  if(qrScanner){try{await qrScanner.stop();}catch(e){}}
 }
 function updateJam(){const d=new Date();el('jam').innerText=d.toLocaleTimeString('id-ID');el('tgl').innerText=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}setInterval(updateJam,1000);updateJam();
 function hitungJarak(a,b,c,d){const R=6371000,dl=(c-a)*Math.PI/180,dn=(d-b)*Math.PI/180;const x=Math.sin(dl/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dn/2)**2;return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}

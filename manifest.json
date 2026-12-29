@@ -1,7 +1,7 @@
 {
   "name": "MonicApp",
   "short_name": "MonicApp",
-  "description": "Absensi Face ID dan OCR Kendaraan",
+  "description": "Dunia Dalam Genggaman",
   "lang": "id",
   "start_url": ".",
   "scope": ".",
@@ -11,15 +11,15 @@
   "theme_color": "#2563eb",
   "icons": [
     {
-      "src": "icon.svg",
+      "src": "logo.png",
       "sizes": "any",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon.svg",
+      "src": "logo.png",
       "sizes": "any",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "maskable"
     }
   ]

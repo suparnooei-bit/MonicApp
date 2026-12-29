@@ -29,6 +29,9 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 .hi{font-size:22px;font-weight:800;margin:4px 0 2px}
 .banner{background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;border-radius:16px;padding:16px;margin-bottom:16px}
 .banner b{font-size:17px}.banner p{margin:6px 0 0;opacity:.92;font-size:13px}
+.marquee{overflow:hidden;white-space:nowrap;margin-top:6px}
+.marquee span{display:inline-block;padding-left:100%;animation:jalan 8s linear infinite;font-size:14px;opacity:.95}
+@keyframes jalan{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 .grid-box{background:#fff;border-radius:18px;padding:20px 10px 14px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 6px}
 .menu{border:0;background:transparent;color:#0f172a;padding:0;margin:0;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px}
@@ -90,7 +93,7 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 <div id="halHome">
   <div class="hi">Hi, <span id="namaHi">-</span> 👋</div>
   <p class="small" style="margin:0 0 14px">Selamat datang di MonicApp, pilih menu di bawah</p>
-  <div class="banner"><b>MonicApp</b><p>MonicApp; Dunia Dalam Genggaman</p></div>
+  <div class="banner"><b>MonicApp</b><div class="marquee"><span>Dunia Dalam Genggaman &nbsp;•&nbsp; Dunia Dalam Genggaman &nbsp;•&nbsp; Dunia Dalam Genggaman</span></div></div>
   <div class="grid-box"><div class="grid">
     <button class="menu" onclick="bukaTab('bbm')"><div class="icon i-biru">⛽</div><b>Isi BBM</b></button>
     <button class="menu" onclick="bukaTab('absen')"><div class="icon i-hijau">🤳</div><b>Presensi</b></button>

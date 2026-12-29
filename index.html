@@ -182,12 +182,27 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 <button id="fltSemua" class="aktif" onclick="setFilter('semua')">Semua</button>
 <button id="fltBelum" onclick="setFilter('belum')">Belum Dihitung</button>
 <button id="fltSelisih" onclick="setFilter('selisih')">Selisih</button>
-</div></div>
+</div>
+<button onclick="downloadSelisih()">⬇ Download Data Selisih (XLS)</button>
+<div class="row">
+<button class="btn-file" onclick="tampilLaporan('aman')">📄 Laporan Tidak Selisih</button>
+<button class="btn-file" onclick="tampilLaporan('selisih')">📄 Laporan Selisih +/-</button>
+</div>
+<div id="hasilLaporan"></div>
+</div>
 
 <div class="card sembunyi" id="cardCounting"><h3>Counting Fisik</h3>
 <div class="hasil" id="infoCounting"></div>
 <input type="number" step="any" id="qtyFisik" placeholder="Qty Fisik hasil hitung" inputmode="decimal">
-<button id="btnSimpanCounting" onclick="simpanCounting()">Simpan Counting</button></div>
+<button id="btnSimpanCounting" onclick="simpanCounting()">Simpan Counting</button>
+<div id="boxVerifikasi" class="sembunyi">
+<hr><h3>Verifikasi Warehouse</h3>
+<div class="small">Isi setelah dapat hasil verifikasi WH. Contoh selisih 3, ada bon pengambilan 3 belum diinput, isi -3. Qty Akhir = Difference + Qty Verifikasi WH</div>
+<input type="number" step="any" id="qtyVerifikasi" placeholder="Qty Verifikasi WH, contoh -3" inputmode="decimal">
+<input id="ketVerifikasi" placeholder="Keterangan, contoh: Bon pengambilan No.123 belum diinput">
+<div class="hasil" id="infoQtyAkhir"></div>
+<button onclick="simpanVerifikasi()">Simpan Verifikasi</button>
+</div></div>
 
 <div class="card"><h3>Daftar Item</h3><div id="listItems">Memuat...</div></div>
 </div>
@@ -367,14 +382,14 @@ async function muatDocs(){
       const persen=d.jumlahItem?Math.round(d.sudah/d.jumlahItem*100):0;
       return `<div class="doc" onclick='bukaDokumen(${JSON.stringify(d)})'>
       <b>${d.noDokumen}</b> <span class="badge">${d.perusahaan}</span> <span class="badge">${d.warehouse}</span><br>
-      <span class="small">Upload ${d.tanggalUpload} • ${d.jumlahItem} item • Selisih ${d.selisih} item</span>
+      <span class="small">Upload ${d.tanggalUpload} • ${d.jumlahItem} item • Selisih akhir ${d.selisih} item</span>
       <div class="progress"><div style="width:${persen}%"></div></div>
       <span class="small">Sudah dihitung ${d.sudah} dari ${d.jumlahItem} (${persen}%)</span></div>`;
     }).join('')||'<div class="small">Belum ada dokumen. Upload XLS dulu.</div>';
   }catch(e){el('listDocs').innerHTML='Gagal load: '+e.message;}
 }
 async function bukaDokumen(doc){
-  docAktif=doc;itemDipilih=null;el('cardCounting').classList.add('sembunyi');el('cariItem').value='';
+  docAktif=doc;itemDipilih=null;el('cardCounting').classList.add('sembunyi');el('cariItem').value='';el('hasilLaporan').innerHTML='';
   el('opDaftar').classList.add('sembunyi');el('opDetail').classList.remove('sembunyi');
   el('judulDoc').textContent=doc.noDokumen;
   el('infoDoc').textContent=doc.perusahaan+' • '+doc.warehouse;
@@ -390,6 +405,11 @@ function setFilter(f){
   el('fltSelisih').classList.toggle('aktif',f==='selisih');
   renderItems();
 }
+function qtyAkhirItem(x){
+  if(x.status!=='Sudah')return null;
+  if(x.qtyAkhir!==''&&x.qtyAkhir!==undefined&&x.qtyAkhir!==null)return Number(x.qtyAkhir);
+  return Number(x.difference)||0;
+}
 function renderItems(){
   const sudah=itemsAktif.filter(x=>x.status==='Sudah').length;
   const persen=itemsAktif.length?Math.round(sudah/itemsAktif.length*100):0;
@@ -398,16 +418,18 @@ function renderItems(){
   const cari=el('cariItem').value.trim().toLowerCase();
   let tampil=itemsAktif.filter(x=>{
     if(filterOpname==='belum'&&x.status==='Sudah')return false;
-    if(filterOpname==='selisih'&&!(x.status==='Sudah'&&Number(x.difference)!==0))return false;
+    if(filterOpname==='selisih'&&!(x.status==='Sudah'&&qtyAkhirItem(x)!==0))return false;
     if(cari&&!(String(x.materialId).toLowerCase().includes(cari)||String(x.deskripsi).toLowerCase().includes(cari)))return false;
     return true;
   });
   el('listItems').innerHTML=tampil.map(x=>{
-    const diff=Number(x.difference);
-    const kelas=x.status!=='Sudah'?'':(diff!==0?'selisih':'sudah');
+    const diff=Number(x.difference),akhir=qtyAkhirItem(x);
+    const kelas=x.status!=='Sudah'?'':(akhir!==0?'selisih':'sudah');
     const aktif=itemDipilih&&itemDipilih.materialId===x.materialId?' aktif':'';
     const diffHtml=x.status!=='Sudah'?'<span class="small">Belum dihitung</span>':
-      'Fisik <b>'+x.qtyFisik+'</b> • Difference <span class="'+(diff<0?'diff-minus':diff>0?'diff-plus':'diff-nol')+'">'+(diff>0?'+':'')+diff+'</span>'+(x.dihitungOleh?' <span class="small">oleh '+x.dihitungOleh+'</span>':'');
+      'Fisik <b>'+x.qtyFisik+'</b> • Difference <span class="'+(diff<0?'diff-minus':diff>0?'diff-plus':'diff-nol')+'">'+(diff>0?'+':'')+diff+'</span>'+
+      (x.qtyVerifikasi!==''&&x.qtyVerifikasi!=null?' • Verif WH <b>'+x.qtyVerifikasi+'</b> • Qty Akhir <b>'+akhir+'</b>':'')+
+      (x.dihitungOleh?' <span class="small">oleh '+x.dihitungOleh+'</span>':'');
     return `<div class="op-item ${kelas}${aktif}" id="item-${x.materialId}" onclick='pilihItem(${JSON.stringify(x.materialId)})'>
     <b>${x.noItem}. ${x.materialId}</b> • ${x.deskripsi}<br>
     Qty Buku <b>${x.qtyBuku}</b> • ${diffHtml}</div>`;
@@ -418,11 +440,15 @@ function pilihItem(materialId){
   if(!x){alert('Material ID '+materialId+' tidak ada di dokumen '+docAktif.noDokumen);return;}
   itemDipilih=x;
   el('cardCounting').classList.remove('sembunyi');
-  el('infoCounting').innerHTML='Material ID: <b>'+x.materialId+'</b><br>'+x.deskripsi+'<br>Qty Buku: <b>'+x.qtyBuku+'</b>'+(x.status==='Sudah'?'<br>Sudah dihitung: Fisik <b>'+x.qtyFisik+'</b>, scan/isi lagi untuk koreksi':'');
+  el('infoCounting').innerHTML='Material ID: <b>'+x.materialId+'</b><br>'+x.deskripsi+'<br>Qty Buku: <b>'+x.qtyBuku+'</b>'+(x.status==='Sudah'?'<br>Sudah dihitung: Fisik <b>'+x.qtyFisik+'</b>, Difference <b>'+x.difference+'</b>':'');
   el('qtyFisik').value=x.status==='Sudah'?x.qtyFisik:'';
+  const adaSelisih=x.status==='Sudah'&&Number(x.difference)!==0;
+  el('boxVerifikasi').classList.toggle('sembunyi',!adaSelisih);
+  el('qtyVerifikasi').value=(x.qtyVerifikasi??'');
+  el('ketVerifikasi').value=x.ketVerifikasi||'';
+  el('infoQtyAkhir').innerHTML=adaSelisih?'Difference <b>'+x.difference+'</b> + Verifikasi WH <b>'+(x.qtyVerifikasi||0)+'</b> = Qty Akhir <b>'+qtyAkhirItem(x)+'</b>':'';
   renderItems();
   el('cardCounting').scrollIntoView({behavior:'smooth'});
-  setTimeout(()=>el('qtyFisik').focus(),300);
 }
 async function simpanCounting(){
   if(!itemDipilih)return alert('Scan QR atau pilih item dulu');
@@ -431,11 +457,55 @@ async function simpanCounting(){
   try{
     const r=await apiPost({action:'simpanCounting',noDokumen:docAktif.noDokumen,materialId:itemDipilih.materialId,qtyFisik:Number(el('qtyFisik').value)});
     const x=itemsAktif.find(i=>i.materialId===r.materialId);
-    if(x){x.qtyFisik=r.qtyFisik;x.difference=r.difference;x.status='Sudah';x.dihitungOleh=me.nama||me.username;}
+    if(x){x.qtyFisik=r.qtyFisik;x.difference=r.difference;x.qtyAkhir=r.qtyAkhir;x.status='Sudah';x.dihitungOleh=me.nama||me.username;}
     alert('Tersimpan: '+r.materialId+'\nQty Buku '+r.qtyBuku+', Fisik '+r.qtyFisik+', Difference '+(r.difference>0?'+':'')+r.difference);
-    itemDipilih=null;el('cardCounting').classList.add('sembunyi');renderItems();
+    if(r.difference!==0){pilihItem(r.materialId);}else{itemDipilih=null;el('cardCounting').classList.add('sembunyi');renderItems();}
   }catch(e){alert('Gagal: '+e.message);}
   el('btnSimpanCounting').disabled=false;el('btnSimpanCounting').textContent='Simpan Counting';
+}
+async function simpanVerifikasi(){
+  if(!itemDipilih)return alert('Pilih item dulu');
+  if(el('qtyVerifikasi').value==='')return alert('Isi Qty Verifikasi WH dulu');
+  try{
+    const r=await apiPost({action:'simpanVerifikasi',noDokumen:docAktif.noDokumen,materialId:itemDipilih.materialId,
+      qtyVerifikasi:Number(el('qtyVerifikasi').value),ketVerifikasi:el('ketVerifikasi').value});
+    const x=itemsAktif.find(i=>i.materialId===r.materialId);
+    if(x){x.qtyVerifikasi=r.qtyVerifikasi;x.qtyAkhir=r.qtyAkhir;x.ketVerifikasi=r.ketVerifikasi;}
+    alert('Verifikasi tersimpan: '+r.materialId+'\nDifference '+r.difference+' + Verifikasi WH '+r.qtyVerifikasi+' = Qty Akhir '+r.qtyAkhir);
+    pilihItem(r.materialId);
+  }catch(e){alert('Gagal: '+e.message);}
+}
+function barisXls(x){
+  return {'No Dokumen':docAktif.noDokumen,'Perusahaan':docAktif.perusahaan,'Warehouse':docAktif.warehouse,
+    'No Item':x.noItem,'Material ID':x.materialId,'Deskripsi':x.deskripsi,'Qty Buku':x.qtyBuku,
+    'Qty Fisik':x.qtyFisik,'Difference':x.difference,'Qty Verifikasi WH':x.qtyVerifikasi??'',
+    'Qty Akhir':qtyAkhirItem(x),'Verifikasi oleh Warehouse':'','Keterangan Verifikasi':x.ketVerifikasi||'',
+    'Dihitung Oleh':x.dihitungOleh||''};
+}
+function downloadXls(rows,namaFile){
+  if(!rows.length)return alert('Tidak ada data');
+  const ws=XLSX.utils.json_to_sheet(rows);
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,ws,'Stock Opname');
+  XLSX.writeFile(wb,namaFile);
+}
+function downloadSelisih(){
+  const rows=itemsAktif.filter(x=>x.status==='Sudah'&&Number(x.difference)!==0).map(barisXls);
+  downloadXls(rows,'Selisih_'+docAktif.noDokumen+'.xls');
+}
+function tampilLaporan(mode){
+  const sudah=itemsAktif.filter(x=>x.status==='Sudah');
+  const rows=(mode==='aman'?sudah.filter(x=>qtyAkhirItem(x)===0):sudah.filter(x=>qtyAkhirItem(x)!==0));
+  const judul=mode==='aman'?'Laporan Tidak Ada Selisih':'Laporan Selisih Plus / Minus';
+  el('hasilLaporan').innerHTML='<div class="hasil"><b>'+judul+'</b>: '+rows.length+' item<br>'+
+    rows.map(x=>'• '+x.materialId+' '+x.deskripsi+' • Buku '+x.qtyBuku+', Fisik '+x.qtyFisik+', Difference '+x.difference+
+      (x.qtyVerifikasi!==''&&x.qtyVerifikasi!=null?', Verifikasi WH '+x.qtyVerifikasi:'')+', <b>Qty Akhir '+qtyAkhirItem(x)+'</b>').join('<br>')+
+    '<br><button onclick="downloadLaporan(\''+mode+'\')">⬇ Download Laporan Ini (XLS)</button></div>';
+}
+function downloadLaporan(mode){
+  const sudah=itemsAktif.filter(x=>x.status==='Sudah');
+  const rows=(mode==='aman'?sudah.filter(x=>qtyAkhirItem(x)===0):sudah.filter(x=>qtyAkhirItem(x)!==0)).map(barisXls);
+  downloadXls(rows,(mode==='aman'?'Laporan_Tidak_Selisih_':'Laporan_Selisih_')+docAktif.noDokumen+'.xls');
 }
 async function mulaiScan(){
   try{

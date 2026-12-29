@@ -1,7 +1,6 @@
 <!DOCTYPE html><html><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#2563eb">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2563eb">
 <title>MonicApp</title>
 <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
 <style>
@@ -12,25 +11,18 @@ input,select,button{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;b
 button{background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;border:0;font-weight:600;cursor:pointer}
 button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 .btn-del{background:#ffecec;color:#d93025;width:auto;padding:6px 10px;font-size:12px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.item{border-top:1px solid #eee;padding:10px 0;font-size:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.item{border-top:1px solid #eee;padding:10px 0;font-size:14px}
 .small{color:#777;font-size:12px}.hasil{background:#f0f9ff;border-radius:12px;padding:12px;margin:8px 0;font-size:14px}
 .hasil b{color:#2563eb}.preview{display:none;max-width:100%;border-radius:12px;margin:8px 0;border:1px solid #eee}
-.badge{background:#dbeafe;color:#2563eb;padding:2px 8px;border-radius:20px;font-size:12px}
-.total{font-weight:800;color:#2563eb}
-.sembunyi{display:none}
+.badge{background:#dbeafe;color:#2563eb;padding:2px 8px;border-radius:20px;font-size:12px}.total{font-weight:800;color:#2563eb}.sembunyi{display:none}
 .topbar{position:sticky;top:0;z-index:20;margin:0 -16px 16px;padding:12px 16px;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.logo{font-size:20px;font-weight:800;cursor:pointer}
-.userbox{display:flex;align-items:center;gap:10px}
-.userbox small{display:block;color:#cbd5e1;font-size:11px;text-align:right}
-.userbox b{font-size:14px}
+.logo{font-size:20px;font-weight:800;cursor:pointer}.userbox{display:flex;align-items:center;gap:10px}
+.userbox small{display:block;color:#cbd5e1;font-size:11px;text-align:right}.userbox b{font-size:14px}
 .avatar{width:38px;height:38px;border-radius:50%;background:#22c55e;display:grid;place-items:center;font-weight:800;flex:none}
 .btn-logout{width:auto;background:#ef4444;padding:8px 12px;border-radius:999px;margin:0}
 .hi{font-size:22px;font-weight:800;margin:4px 0 2px}
 .banner{background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;border-radius:16px;padding:16px;margin-bottom:16px}
-.banner b{font-size:17px}.banner p{margin:6px 0 0;opacity:.92;font-size:13px}
-.marquee{overflow:hidden;white-space:nowrap;margin-top:6px}
-.marquee span{display:inline-block;padding-left:100%;animation:jalan 16s linear infinite;font-size:16px;font-weight:700;opacity:.95}
+.marquee{overflow:hidden;white-space:nowrap}.marquee span{display:inline-block;padding-left:100%;animation:jalan 16s linear infinite;font-size:16px;font-weight:700;opacity:.95}
 @keyframes jalan{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 .grid-box{background:#fff;border-radius:18px;padding:20px 10px 14px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 6px}
@@ -39,27 +31,18 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 .menu .icon{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:28px;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.18);transition:transform .12s}
 .menu b{font-size:12px;line-height:1.25;font-weight:700;max-width:82px}
 .menu:disabled{opacity:.45;cursor:not-allowed;background:transparent;color:#0f172a}
-.i-biru{background:linear-gradient(135deg,#2563eb,#06b6d4)}
-.i-hijau{background:linear-gradient(135deg,#16a34a,#22c55e)}
-.i-ungu{background:linear-gradient(135deg,#7c3aed,#a855f7)}
-.i-abu{background:linear-gradient(135deg,#94a3b8,#cbd5e1)}
-.i-oranye{background:linear-gradient(135deg,#ea580c,#f59e0b)}
-.i-merah{background:linear-gradient(135deg,#dc2626,#f43f5e)}
-.i-teal{background:linear-gradient(135deg,#0d9488,#14b8a6)}
-.i-pink{background:linear-gradient(135deg,#db2777,#ec4899)}
+.i-biru{background:linear-gradient(135deg,#2563eb,#06b6d4)}.i-hijau{background:linear-gradient(135deg,#16a34a,#22c55e)}
+.i-ungu{background:linear-gradient(135deg,#7c3aed,#a855f7)}.i-abu{background:linear-gradient(135deg,#64748b,#94a3b8)}
+.i-oranye{background:linear-gradient(135deg,#ea580c,#f59e0b)}.i-merah{background:linear-gradient(135deg,#dc2626,#f43f5e)}
+.i-teal{background:linear-gradient(135deg,#0d9488,#14b8a6)}.i-pink{background:linear-gradient(135deg,#db2777,#ec4899)}
 .btn-back{width:auto;background:#dbeafe;color:#2563eb;padding:8px 14px;border-radius:999px}
-.absen-wrap{max-width:480px;margin:0 auto}
-.absen-card{background:#fff;border-radius:16px;padding:20px}
-.absen-card h2{text-align:center;margin:0;color:#222}
-#jam{font-size:30px;text-align:center;font-weight:bold}
+.absen-wrap{max-width:480px;margin:0 auto}.absen-card{background:#fff;border-radius:16px;padding:20px}
+.absen-card h2{text-align:center;margin:0;color:#222}#jam{font-size:30px;text-align:center;font-weight:bold}
 #tgl,#lokasi{font-size:12px;text-align:center;color:#64748b}
 .absen-card button,.absen-card input{padding:14px;border-radius:12px;border:1px solid #cbd5e1;font-size:16px;margin-bottom:12px}
-.absen-card button{background:#2563eb;color:#fff;border:none;font-weight:bold}
-.absen-card button:disabled{background:#94a3b8}
-.absen-card .pulang{background:#dc2626}
-.absen-card .row{display:flex;gap:10px}
-#preview{width:100%;border-radius:12px;display:none;margin-bottom:10px}
-#msg{text-align:center;font-weight:bold;color:#16a34a}
+.absen-card button{background:#2563eb;color:#fff;border:none;font-weight:bold}.absen-card button:disabled{background:#94a3b8}
+.absen-card .pulang{background:#dc2626}.absen-card .row{display:flex;gap:10px}
+#preview{width:100%;border-radius:12px;display:none;margin-bottom:10px}#msg{text-align:center;font-weight:bold;color:#16a34a}
 #faceStatus{text-align:center;font-size:13px;padding:10px;border-radius:10px;background:#fef3c7;margin-bottom:12px}
 .foto-box{border:2px dashed #94a3b8;border-radius:12px;padding:14px;text-align:center;margin-bottom:12px}
 .file-wrap{position:relative;overflow:hidden;background:#0ea5e9;color:#fff;padding:14px;border-radius:10px;font-weight:bold;text-align:center}
@@ -68,93 +51,92 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 #jarakText{text-align:center;font-size:13px;font-weight:bold}
 #statusHariIni{text-align:center;font-weight:bold;font-size:13px;margin:8px 0;padding:8px;border-radius:8px;background:#e0e7ff}
 </style></head><body>
-
-<div id="boxLogin">
-<h2 style="padding:16px 0 0">MonicApp</h2>
-<div class="card">
-<h3>Login</h3>
-<input id="username" placeholder="Username">
-<input id="password" type="password" placeholder="Password">
-<button onclick="login()">LOGIN</button>
-<p class="small" id="pesanLogin" style="color:red;text-align:center"></p>
-</div>
-</div>
+<div id="boxLogin"><h2 style="padding:16px 0 0">MonicApp</h2><div class="card"><h3>Login</h3>
+<input id="username" placeholder="Username"><input id="password" type="password" placeholder="Password">
+<button onclick="login()">LOGIN</button><p class="small" id="pesanLogin" style="color:red;text-align:center"></p></div></div>
 
 <div id="boxApp" class="sembunyi">
-<header class="topbar">
-  <div class="logo" onclick="bukaTab('home')">MonicApp</div>
-  <div class="userbox">
-    <div><small id="infoRole">Login sebagai</small><b id="infoUser">-</b></div>
-    <div class="avatar" id="avatarUser">?</div>
-    <button class="btn-logout" onclick="logout()">Logout</button>
-  </div>
-</header>
+<header class="topbar"><div class="logo" onclick="bukaTab('home')">MonicApp</div>
+<div class="userbox"><div><small id="infoRole">Login sebagai</small><b id="infoUser">-</b></div>
+<div class="avatar" id="avatarUser">?</div><button class="btn-logout" onclick="logout()">Logout</button></div></header>
 
 <div id="halHome">
-  <div class="hi">Hi, <span id="namaHi">-</span> 👋</div>
-  <p class="small" style="margin:0 0 14px">Selamat datang di MonicApp, pilih menu di bawah</p>
-  <div class="banner"><div class="marquee" style="margin-top:0"><span>Dunia Dalam Genggaman &nbsp;•&nbsp; Dunia Dalam Genggaman &nbsp;•&nbsp; Dunia Dalam Genggaman</span></div></div>
-  <div class="grid-box"><div class="grid">
-    <button class="menu" onclick="bukaTab('bbm')"><div class="icon i-biru">⛽</div><b>Isi BBM</b></button>
-    <button class="menu" onclick="bukaTab('absen')"><div class="icon i-hijau">🤳</div><b>Presensi</b></button>
-    <button class="menu" id="menuUser" onclick="bukaTab('user')"><div class="icon i-ungu">👥</div><b>User Management</b></button>
-    <button class="menu" disabled><div class="icon i-abu">📦</div><b>Modul Baru</b></button>
-    <button class="menu" disabled><div class="icon i-oranye">🧰</div><b>Modul Baru</b></button>
-    <button class="menu" disabled><div class="icon i-merah">🚗</div><b>Modul Baru</b></button>
-    <button class="menu" disabled><div class="icon i-teal">📋</div><b>Modul Baru</b></button>
-    <button class="menu" disabled><div class="icon i-pink">⚙️</div><b>Modul Baru</b></button>
-  </div></div>
-</div>
+<div class="hi">Hi, <span id="namaHi">-</span> 👋</div>
+<p class="small" style="margin:0 0 14px">Selamat datang di MonicApp, pilih menu di bawah</p>
+<div class="banner"><div class="marquee"><span>Dunia Dalam Genggaman &nbsp;•&nbsp; Dunia Dalam Genggaman &nbsp;•&nbsp; Dunia Dalam Genggaman</span></div></div>
+<div class="grid-box"><div class="grid">
+<button class="menu" onclick="bukaTab('bbm')"><div class="icon i-biru">⛽</div><b>Isi BBM</b></button>
+<button class="menu" onclick="bukaTab('absen')"><div class="icon i-hijau">🤳</div><b>Presensi</b></button>
+<button class="menu" id="menuUser" onclick="bukaTab('user')"><div class="icon i-ungu">👥</div><b>User Management</b></button>
+<button class="menu" onclick="bukaTab('ktp')"><div class="icon i-abu">🪪</div><b>Input KTP</b></button>
+<button class="menu" disabled><div class="icon i-oranye">🧰</div><b>Modul Baru</b></button>
+<button class="menu" disabled><div class="icon i-merah">🚗</div><b>Modul Baru</b></button>
+<button class="menu" disabled><div class="icon i-teal">📋</div><b>Modul Baru</b></button>
+<button class="menu" disabled><div class="icon i-pink">⚙️</div><b>Modul Baru</b></button>
+</div></div></div>
 
 <div id="halBbm" class="sembunyi">
 <button class="btn-back" onclick="bukaTab('home')">← Menu</button>
-<h2 style="padding:12px 0 0">⛽ Isi BBM</h2>
-<p class="small">Cukup Foto; Dashboard, No Polisi/No Lambung, dan Struk BBM /Fuel Chit</p>
-<div class="card">
-<h3>1. Dashboard Mobil - KM Odometer</h3>
+<h2 style="padding:12px 0 0">⛽ Isi BBM</h2><p class="small">Cukup Foto; Dashboard, No Polisi/No Lambung, dan Struk BBM /Fuel Chit</p>
+<div class="card"><h3>1. Dashboard Mobil - KM Odometer</h3>
 <div class="row"><button onclick="f_dashboard_cam.click()">📷 Foto Dashboard</button><button class="btn-file" onclick="f_dashboard_file.click()">Choose File</button></div>
 <input type="file" id="f_dashboard_cam" accept="image/*" capture="environment" style="display:none" onchange="prosesFoto(this,'dashboard')">
 <input type="file" id="f_dashboard_file" accept="image/*" style="display:none" onchange="prosesFoto(this,'dashboard')">
 <img id="prev_dashboard" class="preview"><div class="small" id="info_dashboard">Foto odometer yang jelas, jangan miring.</div>
-<div class="hasil" id="hasil_dashboard" style="display:none"></div>
-</div>
-<div class="card">
-<h3>2. No Polis / Plat Mobil</h3>
+<div class="hasil" id="hasil_dashboard" style="display:none"></div></div>
+<div class="card"><h3>2. No Polis / Plat Mobil</h3>
 <div class="row"><button onclick="f_plat_cam.click()">📷 Foto Plat</button><button class="btn-file" onclick="f_plat_file.click()">Choose File</button></div>
 <input type="file" id="f_plat_cam" accept="image/*" capture="environment" style="display:none" onchange="prosesFoto(this,'plat')">
 <input type="file" id="f_plat_file" accept="image/*" style="display:none" onchange="prosesFoto(this,'plat')">
 <img id="prev_plat" class="preview"><div class="small" id="info_plat">Foto plat nomor / STNK, plat harus lurus.</div>
-<div class="hasil" id="hasil_plat" style="display:none"></div>
-</div>
-<div class="card">
-<h3>3. Struk Pengisian BBM</h3>
+<div class="hasil" id="hasil_plat" style="display:none"></div></div>
+<div class="card"><h3>3. Struk Pengisian BBM</h3>
 <div class="row"><button onclick="f_struk_cam.click()">📷 Foto Struk BBM</button><button class="btn-file" onclick="f_struk_file.click()">Choose File</button></div>
 <input type="file" id="f_struk_cam" accept="image/*" capture="environment" style="display:none" onchange="prosesFoto(this,'struk')">
 <input type="file" id="f_struk_file" accept="image/*" style="display:none" onchange="prosesFoto(this,'struk')">
 <img id="prev_struk" class="preview"><div class="small" id="info_struk">Foto struk BBM lurus, dekat.</div>
-<div class="hasil" id="hasil_struk" style="display:none"></div>
-</div>
-<div class="card">
-<h3>✅ Cek Hasil &amp; Simpan</h3>
-<div class="small">Hasil OCR bisa diedit manual sebelum disimpan.</div>
+<div class="hasil" id="hasil_struk" style="display:none"></div></div>
+<div class="card"><h3>✅ Cek Hasil &amp; Simpan</h3><div class="small">Hasil OCR bisa diedit manual sebelum disimpan.</div>
 <div class="row"><input type="date" id="in_tanggal"><input id="in_nopol" placeholder="No Polisi"></div>
 <div class="row"><input type="number" id="in_km" placeholder="KM Odometer"><input type="number" step="0.01" id="in_liter" placeholder="Liter BBM"></div>
 <div class="row"><input type="number" id="in_harga" placeholder="Harga per Liter"><input type="number" id="in_total" placeholder="Total Bayar"></div>
 <input id="in_ket" placeholder="Keterangan, cth: Pertalite SPBU ...">
-<button id="btnSimpan" onclick="simpan()">Simpan Semua</button>
-</div>
-<div class="card"><h3>Riwayat Isi BBM</h3><div id="list">Memuat...</div></div>
-</div>
+<button id="btnSimpan" onclick="simpan()">Simpan Semua</button></div>
+<div class="card"><h3>Riwayat Isi BBM</h3><div id="list">Memuat...</div></div></div>
 
 <div id="halAbsen" class="sembunyi">
 <button class="btn-back" onclick="bukaTab('home')" style="margin-bottom:12px">← Menu</button>
-<div class="absen-wrap"><div class="absen-card">
-<h2>🤳 PRESENSI FACE ID</h2>
+<div class="absen-wrap"><div class="absen-card"><h2>🤳 PRESENSI FACE ID</h2>
 <div id="jam">00:00:00</div><div id="tgl">...</div><div id="lokasi">Mencari GPS...</div><div id="jarakText">Mengecek jarak...</div><div id="faceStatus">⏳ Memuat AI...</div>
-<div id="halPresensi"><p id="haloNama" style="text-align:center;font-weight:bold"></p><div id="statusHariIni">Mengecek...</div><div class="foto-box"><img id="preview"><div class="file-wrap">📸 KLIK UNTUK FOTO WAJAH<input type="file" id="fileFoto" accept="image/*" capture="user"></div><div id="fotoStatus" style="font-size:12px;color:#64748b">Belum ada foto</div></div><div id="kotakAlasan"><b>⚠️ Di luar 200m, wajib isi alasan:</b><br><input id="alasanInput" placeholder="Contoh: Dinas luar"></div><div class="row"><button id="btnMasuk" onclick="kirim('MASUK')">MASUK</button><button id="btnPulang" class="pulang" onclick="kirim('PULANG')">PULANG</button></div><p id="msg"></p><p id="antrianInfo" style="font-size:12px;color:#dc2626;text-align:center"></p></div>
-</div></div>
-<div class="card" style="margin-top:16px"><h3>Riwayat Presensi</h3><div id="listAbsensi">Memuat...</div></div>
-</div>
+<div id="halPresensi"><p id="haloNama" style="text-align:center;font-weight:bold"></p><div id="statusHariIni">Mengecek...</div>
+<div class="foto-box"><img id="preview"><div class="file-wrap">📸 KLIK UNTUK FOTO WAJAH<input type="file" id="fileFoto" accept="image/*" capture="user"></div>
+<div id="fotoStatus" style="font-size:12px;color:#64748b">Belum ada foto</div></div>
+<div id="kotakAlasan"><b>⚠️ Di luar 200m, wajib isi alasan:</b><br><input id="alasanInput" placeholder="Contoh: Dinas luar"></div>
+<div class="row"><button id="btnMasuk" onclick="kirim('MASUK')">MASUK</button><button id="btnPulang" class="pulang" onclick="kirim('PULANG')">PULANG</button></div>
+<p id="msg"></p><p id="antrianInfo" style="font-size:12px;color:#dc2626;text-align:center"></p></div></div></div>
+<div class="card" style="margin-top:16px"><h3>Riwayat Presensi</h3><div id="listAbsensi">Memuat...</div></div></div>
+
+<div id="halKtp" class="sembunyi">
+<button class="btn-back" onclick="bukaTab('home')">← Menu</button>
+<h2 style="padding:12px 0 0">🪪 Input KTP</h2><p class="small">Foto KTP, data dibaca otomatis, cek lalu simpan ke Master Karyawan</p>
+<div class="card"><h3>Foto KTP</h3>
+<div class="row"><button onclick="f_ktp_cam.click()">📷 Foto KTP</button><button class="btn-file" onclick="f_ktp_file.click()">Choose File</button></div>
+<input type="file" id="f_ktp_cam" accept="image/*" capture="environment" style="display:none" onchange="prosesKtp(this)">
+<input type="file" id="f_ktp_file" accept="image/*" style="display:none" onchange="prosesKtp(this)">
+<img id="prev_ktp" class="preview"><div class="small" id="info_ktp">Foto KTP lurus, dekat, jangan kena pantulan cahaya.</div></div>
+<div class="card"><h3>✅ Cek Hasil &amp; Simpan</h3><div class="small">Hasil OCR bisa diedit manual sebelum disimpan.</div>
+<input id="k_nik" placeholder="NIK (16 digit)" inputmode="numeric"><input id="k_nama" placeholder="Nama Lengkap">
+<div class="row"><input id="k_tempatLahir" placeholder="Tempat Lahir"><input type="date" id="k_tanggalLahir"></div>
+<div class="row"><select id="k_jenisKelamin"><option value="">Jenis Kelamin</option><option>LAKI-LAKI</option><option>PEREMPUAN</option></select><input id="k_golDarah" placeholder="Gol. Darah"></div>
+<input id="k_alamat" placeholder="Alamat">
+<div class="row"><input id="k_rt" placeholder="RT"><input id="k_rw" placeholder="RW"></div>
+<div class="row"><input id="k_kelDesa" placeholder="Kel/Desa"><input id="k_kecamatan" placeholder="Kecamatan"></div>
+<div class="row"><input id="k_kabKota" placeholder="Kab/Kota"><input id="k_provinsi" placeholder="Provinsi"></div>
+<div class="row"><input id="k_agama" placeholder="Agama"><input id="k_statusPerkawinan" placeholder="Status Perkawinan"></div>
+<div class="row"><input id="k_pekerjaan" placeholder="Pekerjaan"><input id="k_kewarganegaraan" placeholder="Kewarganegaraan"></div>
+<input id="k_berlakuHingga" placeholder="Berlaku Hingga">
+<button id="btnSimpanKtp" onclick="simpanKtp()">Simpan ke Master Karyawan</button></div>
+<div class="card"><h3>Master Karyawan</h3><div id="listKtp">Memuat...</div></div></div>
 
 <div id="halUser" class="sembunyi">
 <button class="btn-back" onclick="bukaTab('home')">← Menu</button>
@@ -163,201 +145,206 @@ button:disabled{opacity:.5}.btn-file{background:#dbeafe;color:#2563eb}
 <div class="row"><input id="uUsername" placeholder="Username"><input id="uPassword" placeholder="Password (kosongkan kalau tidak ganti)"></div>
 <div class="row"><select id="uRole"><option>admin</option><option>operator</option><option>viewer</option><option>karyawan</option></select><input id="uNip" placeholder="NIP"></div>
 <div class="row"><input id="uNama" placeholder="Nama"><select id="uAktif"><option value="YA">Aktif YA</option><option value="TIDAK">Aktif TIDAK</option></select></div>
-<button onclick="simpanUser()">Simpan User</button>
-</div>
-<div class="card"><h3>Daftar User</h3><div id="listUser">Memuat...</div></div>
-</div>
-
+<button onclick="simpanUser()">Simpan User</button></div>
+<div class="card"><h3>Daftar User</h3><div id="listUser">Memuat...</div></div></div>
 </div>
 
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbw5j_dcd3Fdxh5VHM3sysOsxv8J0qp8Y9pAat1RaF3X_wJb0AJFS87v7OH-i6l7jmOAiA/exec';
-const LAT_KANTOR = 0.474270; const LNG_KANTOR = 101.417948; const RADIUS_MAX = 200;
-let token = localStorage.getItem('monic_token') || '';
-let me = JSON.parse(localStorage.getItem('monic_me') || 'null');
-let bukti = { dashboard: null, plat: null, struk: null };
+const API_URL='https://script.google.com/macros/s/AKfycbw5j_dcd3Fdxh5VHM3sysOsxv8J0qp8Y9pAat1RaF3X_wJb0AJFS87v7OH-i6l7jmOAiA/exec';
+const LAT_KANTOR=0.474270,LNG_KANTOR=101.417948,RADIUS_MAX=200;
+let token=localStorage.getItem('monic_token')||'',me=JSON.parse(localStorage.getItem('monic_me')||'null');
+let bukti={dashboard:null,plat:null,struk:null},buktiKtp=null;
 let lat="",lng="",fotoData="",alamat="",refDescriptor=null,faceScore=0,isVerified=false,aiSiap=false,jarakSaatIni=99999;
-const rp = n => 'Rp ' + Math.round(Number(n || 0)).toLocaleString('id-ID');
-document.getElementById('in_tanggal').value = new Date().toISOString().slice(0, 10);
-function el(id){ return document.getElementById(id); }
-
-async function apiPost(data) {
-  data.token = token;
-  const res = await fetch(API_URL, { method: 'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify(data) });
-  const json = await res.json();
-  if (!json.ok) throw new Error(json.error || 'API gagal');
-  return json.result;
-}
-async function login(){
-  try{
-    el('pesanLogin').textContent='Mengecek...';
-    const r = await apiPost({action:'login', username:el('username').value, password:el('password').value});
-    token=r.token; me=r;
-    localStorage.setItem('monic_token',token);
-    localStorage.setItem('monic_me',JSON.stringify(me));
-    tampilApp();
-  }catch(e){ el('pesanLogin').textContent=e.message; }
-}
-function logout(){ localStorage.removeItem('monic_token'); localStorage.removeItem('monic_me'); location.reload(); }
+const rp=n=>'Rp '+Math.round(Number(n||0)).toLocaleString('id-ID');
+document.getElementById('in_tanggal').value=new Date().toISOString().slice(0,10);
+function el(id){return document.getElementById(id);}
+async function apiPost(data){data.token=token;const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)});const json=await res.json();if(!json.ok)throw new Error(json.error||'API gagal');return json.result;}
+async function login(){try{el('pesanLogin').textContent='Mengecek...';const r=await apiPost({action:'login',username:el('username').value,password:el('password').value});token=r.token;me=r;localStorage.setItem('monic_token',token);localStorage.setItem('monic_me',JSON.stringify(me));tampilApp();}catch(e){el('pesanLogin').textContent=e.message;}}
+function logout(){localStorage.removeItem('monic_token');localStorage.removeItem('monic_me');location.reload();}
 function tampilApp(){
-  el('boxLogin').classList.add('sembunyi');
-  el('boxApp').classList.remove('sembunyi');
-  el('infoUser').textContent = me.nama || me.username;
-  el('infoRole').textContent = me.role + (me.nip ? ' • NIP ' + me.nip : '');
-  el('namaHi').textContent = me.nama || me.username;
-  el('avatarUser').textContent = (me.nama || me.username || '?').charAt(0).toUpperCase();
-  el('menuUser').style.display = me.role==='admin' ? '' : 'none';
-  bukaTab('home');
-  apiPost({action:'list'}).then(render).catch(e => list.innerHTML = 'Gagal load: ' + e.message);
+  el('boxLogin').classList.add('sembunyi');el('boxApp').classList.remove('sembunyi');
+  el('infoUser').textContent=me.nama||me.username;
+  el('infoRole').textContent=me.role+(me.nip?' • NIP '+me.nip:'');
+  el('namaHi').textContent=me.nama||me.username;
+  el('avatarUser').textContent=(me.nama||me.username||'?').charAt(0).toUpperCase();
+  el('menuUser').style.display=me.role==='admin'?'':'none';
+  bukaTab('home');apiPost({action:'list'}).then(render).catch(e=>list.innerHTML='Gagal load: '+e.message);
 }
 function bukaTab(nama){
-  el('halHome').classList.toggle('sembunyi', nama!=='home');
-  el('halBbm').classList.toggle('sembunyi', nama!=='bbm');
-  el('halAbsen').classList.toggle('sembunyi', nama!=='absen');
-  el('halUser').classList.toggle('sembunyi', nama!=='user');
+  el('halHome').classList.toggle('sembunyi',nama!=='home');
+  el('halBbm').classList.toggle('sembunyi',nama!=='bbm');
+  el('halAbsen').classList.toggle('sembunyi',nama!=='absen');
+  el('halKtp').classList.toggle('sembunyi',nama!=='ktp');
+  el('halUser').classList.toggle('sembunyi',nama!=='user');
   window.scrollTo(0,0);
-  if(nama==='absen') tampilPresensi();
-  if(nama==='user') muatUser();
+  if(nama==='absen')tampilPresensi();if(nama==='user')muatUser();if(nama==='ktp')muatKtp();
 }
-
-function kompres(file, maksKB, maksSisi, cb) {
-  const img = new Image(), url = URL.createObjectURL(file);
-  img.onload = function() {
-    URL.revokeObjectURL(url);
-    let w = img.width, h = img.height;
-    if (Math.max(w, h) > maksSisi) { let s = maksSisi / Math.max(w, h); w = Math.round(w * s); h = Math.round(h * s); }
-    let out = null;
-    for (let i = 0; i < 14; i++) {
-      const c = document.createElement('canvas'); c.width = w; c.height = h;
-      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h);
-      let q = .88, d = c.toDataURL('image/jpeg', q), u = Math.round((d.length - 22) * 3 / 4);
-      while (u > maksKB * 1024 && q > .35) { q -= .08; d = c.toDataURL('image/jpeg', q); u = Math.round((d.length - 22) * 3 / 4); }
-      out = { dataUrl: d, ukuran: u }; if (u <= maksKB * 1024) break;
-      w = Math.round(w * .82); h = Math.round(h * .82);
-    }
-    cb({ base64: out.dataUrl.split(',')[1], mime: 'image/jpeg', dataUrl: out.dataUrl, ukuranKB: Math.max(1, Math.round(out.ukuran / 1024)) });
-  };
-  img.src = url;
+function kompres(file,maksKB,maksSisi,cb){
+  const img=new Image(),url=URL.createObjectURL(file);
+  img.onload=function(){URL.revokeObjectURL(url);let w=img.width,h=img.height;
+    if(Math.max(w,h)>maksSisi){let s=maksSisi/Math.max(w,h);w=Math.round(w*s);h=Math.round(h*s);}
+    let out=null;
+    for(let i=0;i<14;i++){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
+      let q=.88,d=c.toDataURL('image/jpeg',q),u=Math.round((d.length-22)*3/4);
+      while(u>maksKB*1024&&q>.35){q-=.08;d=c.toDataURL('image/jpeg',q);u=Math.round((d.length-22)*3/4);}
+      out={dataUrl:d,ukuran:u};if(u<=maksKB*1024)break;w=Math.round(w*.82);h=Math.round(h*.82);}
+    cb({base64:out.dataUrl.split(',')[1],mime:'image/jpeg',dataUrl:out.dataUrl,ukuranKB:Math.max(1,Math.round(out.ukuran/1024))});};
+  img.src=url;
 }
-function prosesFoto(input, jenis) {
-  const f = input.files[0]; if (!f) return;
-  const info = document.getElementById('info_' + jenis);
-  const prev = document.getElementById('prev_' + jenis);
-  info.textContent = 'Mengompres foto...';
-  kompres(f, 100, 1600, function(b) { bukti[jenis] = b; prev.src = b.dataUrl; prev.style.display = 'block'; });
-  kompres(f, 700, 2200, async function(fotoOcr) {
-    info.textContent = 'Membaca foto dengan Gemini, tunggu sebentar...';
-    try {
-      const res = await apiPost({ action: 'ocr', jenis: jenis, base64: fotoOcr.base64, mime: fotoOcr.mime });
-      info.textContent = 'OCR selesai. Cek hasil, edit manual kalau meleset.';
-      const box = document.getElementById('hasil_' + jenis); box.style.display = 'block';
-      if (jenis == 'dashboard') { in_km.value = Number(res.km || 0); box.innerHTML = 'KM Odometer: <b>' + Number(res.km || 0).toLocaleString('id-ID') + ' km</b>'; }
-      if (jenis == 'plat') { in_nopol.value = res.noPolisi || ''; box.innerHTML = 'No Polisi: <b>' + (res.noPolisi || '') + '</b>'; }
-      if (jenis == 'struk') {
-        if (res.tanggal) in_tanggal.value = res.tanggal;
-        in_liter.value = res.liter || 0; in_harga.value = res.hargaPerLiter || 0; in_total.value = res.total || 0; in_ket.value = res.keterangan || '';
-        box.innerHTML = 'Tanggal Isi: <b>' + (res.tanggal || '') + '</b><br>Liter: <b>' + (res.liter || 0) + ' liter</b><br>Harga/Liter: <b>' + rp(res.hargaPerLiter) + '</b><br>Total: <b>' + rp(res.total) + '</b><br>' + (res.keterangan || '');
-      }
-    } catch (e) { info.textContent = 'OCR gagal: ' + e.message; alert('OCR gagal: ' + e.message); }
-  });
+function prosesFoto(input,jenis){
+  const f=input.files[0];if(!f)return;const info=el('info_'+jenis),prev=el('prev_'+jenis);
+  info.textContent='Mengompres foto...';
+  kompres(f,100,1600,function(b){bukti[jenis]=b;prev.src=b.dataUrl;prev.style.display='block';});
+  kompres(f,700,2200,async function(fotoOcr){info.textContent='Membaca foto dengan Gemini, tunggu sebentar...';
+    try{const res=await apiPost({action:'ocr',jenis:jenis,base64:fotoOcr.base64,mime:fotoOcr.mime});
+      info.textContent='OCR selesai. Cek hasil, edit manual kalau meleset.';
+      const box=el('hasil_'+jenis);box.style.display='block';
+      if(jenis=='dashboard'){in_km.value=Number(res.km||0);box.innerHTML='KM Odometer: <b>'+Number(res.km||0).toLocaleString('id-ID')+' km</b>';}
+      if(jenis=='plat'){in_nopol.value=res.noPolisi||'';box.innerHTML='No Polisi: <b>'+(res.noPolisi||'')+'</b>';}
+      if(jenis=='struk'){if(res.tanggal)in_tanggal.value=res.tanggal;in_liter.value=res.liter||0;in_harga.value=res.hargaPerLiter||0;in_total.value=res.total||0;in_ket.value=res.keterangan||'';
+        box.innerHTML='Tanggal Isi: <b>'+(res.tanggal||'')+'</b><br>Liter: <b>'+(res.liter||0)+' liter</b><br>Harga/Liter: <b>'+rp(res.hargaPerLiter)+'</b><br>Total: <b>'+rp(res.total)+'</b><br>'+(res.keterangan||'');}
+    }catch(e){info.textContent='OCR gagal: '+e.message;alert('OCR gagal: '+e.message);}});
 }
-async function simpan() {
-  const data = { action: 'simpan', tanggalIsi: in_tanggal.value, noPolisi: in_nopol.value, km: in_km.value, liter: in_liter.value, hargaPerLiter: in_harga.value, total: in_total.value, keterangan: in_ket.value,
-    buktiDashboardBase64: bukti.dashboard ? bukti.dashboard.base64 : '', buktiDashboardMime: bukti.dashboard ? bukti.dashboard.mime : '',
-    buktiPlatBase64: bukti.plat ? bukti.plat.base64 : '', buktiPlatMime: bukti.plat ? bukti.plat.mime : '',
-    buktiStrukBase64: bukti.struk ? bukti.struk.base64 : '', buktiStrukMime: bukti.struk ? bukti.struk.mime : '' };
-  if (!data.noPolisi && !data.km && !data.liter) { alert('Isi dulu minimal 1 foto / 1 data.'); return; }
-  btnSimpan.disabled = true; btnSimpan.textContent = 'Menyimpan...';
-  try { render(await apiPost(data)); alert('Tersimpan.'); }
-  catch (e) { alert('Gagal: ' + e.message); }
-  btnSimpan.disabled = false; btnSimpan.textContent = 'Simpan Semua';
+async function simpan(){
+  const data={action:'simpan',tanggalIsi:in_tanggal.value,noPolisi:in_nopol.value,km:in_km.value,liter:in_liter.value,hargaPerLiter:in_harga.value,total:in_total.value,keterangan:in_ket.value,
+    buktiDashboardBase64:bukti.dashboard?bukti.dashboard.base64:'',buktiDashboardMime:bukti.dashboard?bukti.dashboard.mime:'',
+    buktiPlatBase64:bukti.plat?bukti.plat.base64:'',buktiPlatMime:bukti.plat?bukti.plat.mime:'',
+    buktiStrukBase64:bukti.struk?bukti.struk.base64:'',buktiStrukMime:bukti.struk?bukti.struk.mime:''};
+  if(!data.noPolisi&&!data.km&&!data.liter){alert('Isi dulu minimal 1 foto / 1 data.');return;}
+  btnSimpan.disabled=true;btnSimpan.textContent='Menyimpan...';
+  try{render(await apiPost(data));alert('Tersimpan.');}catch(e){alert('Gagal: '+e.message);}
+  btnSimpan.disabled=false;btnSimpan.textContent='Simpan Semua';
 }
-function render(d) {
-  list.innerHTML = d.map(x => `<div class="item"><b>${x['Tanggal Isi BBM'] || x['Tanggal Simpan']}</b> • <span class="badge">${x['No Polisi'] || '-'}</span><br>
-  KM <b>${Number(x['KM Odometer'] || 0).toLocaleString('id-ID')}</b> • BBM <b>${x['Liter BBM'] || 0} liter</b> • ${rp(x['Harga per Liter'] || 0)}/liter • Total <b class="total">${rp(x['Total Bayar'] || 0)}</b><br>
-  <span class="small">${x['Keterangan'] || ''}${x['Dibuat Oleh'] ? ' • oleh '+x['Dibuat Oleh'] : ''}</span><br>
-  <span class="small">${x['Bukti Dashboard'] ? '<a href="' + x['Bukti Dashboard'] + '" target="_blank">Dashboard</a> ' : ''}${x['Bukti Plat'] ? '<a href="' + x['Bukti Plat'] + '" target="_blank">Plat</a> ' : ''}${x['Bukti Struk BBM'] ? '<a href="' + x['Bukti Struk BBM'] + '" target="_blank">Struk BBM</a>' : ''}</span>
-  ${me && me.role==='admin' ? '<br><button class="btn-del" onclick="hapus(\''+x.ID+'\')">Del</button>' : ''}</div>`).join('') || '<div class="small">Belum ada data</div>';
+function render(d){
+  list.innerHTML=d.map(x=>`<div class="item"><b>${x['Tanggal Isi BBM']||x['Tanggal Simpan']}</b> • <span class="badge">${x['No Polisi']||'-'}</span><br>
+  KM <b>${Number(x['KM Odometer']||0).toLocaleString('id-ID')}</b> • BBM <b>${x['Liter BBM']||0} liter</b> • ${rp(x['Harga per Liter']||0)}/liter • Total <b class="total">${rp(x['Total Bayar']||0)}</b><br>
+  <span class="small">${x['Keterangan']||''}${x['Dibuat Oleh']?' • oleh '+x['Dibuat Oleh']:''}</span><br>
+  <span class="small">${x['Bukti Dashboard']?'<a href="'+x['Bukti Dashboard']+'" target="_blank">Dashboard</a> ':''}${x['Bukti Plat']?'<a href="'+x['Bukti Plat']+'" target="_blank">Plat</a> ':''}${x['Bukti Struk BBM']?'<a href="'+x['Bukti Struk BBM']+'" target="_blank">Struk BBM</a>':''}</span>
+  ${me&&me.role==='admin'?'<br><button class="btn-del" onclick="hapus(\''+x.ID+'\')">Del</button>':''}</div>`).join('')||'<div class="small">Belum ada data</div>';
 }
-async function hapus(id) { if (confirm('Hapus data ini?')) render(await apiPost({ action: 'hapus', id: id })); }
-
-function updateJam(){ const d=new Date(); document.getElementById('jam').innerText=d.toLocaleTimeString('id-ID'); document.getElementById('tgl').innerText=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); } setInterval(updateJam,1000); updateJam();
-function hitungJarak(a,b,c,d){ const R=6371000,dl=(c-a)*Math.PI/180,dn=(d-b)*Math.PI/180; const x=Math.sin(dl/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dn/2)**2; return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x)); }
-function aturTombol(m,p){ let bm=document.getElementById('btnMasuk'),bp=document.getElementById('btnPulang'),inf=document.getElementById('statusHariIni'); if(m&&p){ bm.disabled=true;bm.innerText="MASUK ✅ SUDAH";bp.disabled=true;bp.innerText="PULANG ✅ SUDAH";inf.innerText="✅ Presensi hari ini sudah lengkap"; } else if(m){ bm.disabled=true;bm.innerText="MASUK ✅ SUDAH";bp.disabled=false;bp.innerText="PULANG";inf.innerText="✅ Sudah MASUK, tinggal PULANG."; } else { bm.disabled=false;bm.innerText="MASUK";bp.disabled=true;bp.innerText="PULANG (Harus MASUK dulu)";inf.innerText="Belum absen hari ini."; } }
-if(navigator.geolocation){ navigator.geolocation.getCurrentPosition(p=>{ lat=p.coords.latitude;lng=p.coords.longitude;alamat='https://maps.google.com/?q='+lat+','+lng; document.getElementById('lokasi').innerText='Lokasi: '+lat.toFixed(5)+', '+lng.toFixed(5); jarakSaatIni=hitungJarak(lat,lng,LAT_KANTOR,LNG_KANTOR); document.getElementById('jarakText').innerText='Jarak ke kantor: '+Math.round(jarakSaatIni)+' meter'; if(jarakSaatIni>RADIUS_MAX){ document.getElementById('kotakAlasan').style.display='block'; } else { document.getElementById('kotakAlasan').style.display='none'; } }); }
-async function loadAI(){ try{ const M='https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/'; await faceapi.nets.ssdMobilenetv1.loadFromUri(M); await faceapi.nets.faceLandmark68Net.loadFromUri(M); await faceapi.nets.faceRecognitionNet.loadFromUri(M); aiSiap=true; document.getElementById('faceStatus').innerText='✅ AI Siap'; if(me) loadRefFace(); }catch(e){ document.getElementById('faceStatus').innerText='⚠️ MODE OFFLINE: Foto tetap bisa, verifikasi manual nanti.'; } } loadAI();
+async function hapus(id){if(confirm('Hapus data ini?'))render(await apiPost({action:'hapus',id:id}));}
+function prosesKtp(input){
+  const f=input.files[0];if(!f)return;el('info_ktp').textContent='Mengompres foto...';
+  kompres(f,100,1600,function(b){buktiKtp=b;el('prev_ktp').src=b.dataUrl;el('prev_ktp').style.display='block';});
+  kompres(f,700,2200,async function(fotoOcr){el('info_ktp').textContent='Membaca KTP dengan Gemini, tunggu sebentar...';
+    try{const r=await apiPost({action:'ocr',jenis:'ktp',base64:fotoOcr.base64,mime:fotoOcr.mime});
+      el('info_ktp').textContent='OCR selesai. Cek NIK & nama, edit manual kalau meleset.';
+      el('k_nik').value=r.nik||'';el('k_nama').value=r.nama||'';
+      el('k_tempatLahir').value=r.tempatLahir||'';el('k_tanggalLahir').value=r.tanggalLahir||'';
+      el('k_jenisKelamin').value=(r.jenisKelamin||'').toUpperCase();el('k_golDarah').value=r.golDarah||'';
+      el('k_alamat').value=r.alamat||'';el('k_rt').value=r.rt||'';el('k_rw').value=r.rw||'';
+      el('k_kelDesa').value=r.kelDesa||'';el('k_kecamatan').value=r.kecamatan||'';
+      el('k_kabKota').value=r.kabKota||'';el('k_provinsi').value=r.provinsi||'';
+      el('k_agama').value=r.agama||'';el('k_statusPerkawinan').value=r.statusPerkawinan||'';
+      el('k_pekerjaan').value=r.pekerjaan||'';el('k_kewarganegaraan').value=r.kewarganegaraan||'';
+      el('k_berlakuHingga').value=r.berlakuHingga||'';
+    }catch(e){el('info_ktp').textContent='OCR gagal: '+e.message;alert('OCR gagal: '+e.message);}});
+}
+async function simpanKtp(){
+  const d={action:'simpanKtp',nik:el('k_nik').value,nama:el('k_nama').value,tempatLahir:el('k_tempatLahir').value,tanggalLahir:el('k_tanggalLahir').value,
+    jenisKelamin:el('k_jenisKelamin').value,golDarah:el('k_golDarah').value,alamat:el('k_alamat').value,rt:el('k_rt').value,rw:el('k_rw').value,
+    kelDesa:el('k_kelDesa').value,kecamatan:el('k_kecamatan').value,kabKota:el('k_kabKota').value,provinsi:el('k_provinsi').value,
+    agama:el('k_agama').value,statusPerkawinan:el('k_statusPerkawinan').value,pekerjaan:el('k_pekerjaan').value,
+    kewarganegaraan:el('k_kewarganegaraan').value,berlakuHingga:el('k_berlakuHingga').value,
+    buktiKtpBase64:buktiKtp?buktiKtp.base64:'',buktiKtpMime:buktiKtp?buktiKtp.mime:''};
+  el('btnSimpanKtp').disabled=true;el('btnSimpanKtp').textContent='Menyimpan...';
+  try{renderKtp(await apiPost(d));alert('Tersimpan ke Master Karyawan.');}catch(e){alert('Gagal: '+e.message);}
+  el('btnSimpanKtp').disabled=false;el('btnSimpanKtp').textContent='Simpan ke Master Karyawan';
+}
+async function muatKtp(){try{renderKtp(await apiPost({action:'listKtp'}));}catch(e){el('listKtp').innerHTML='Gagal load: '+e.message;}}
+function renderKtp(d){
+  el('listKtp').innerHTML=d.map(x=>`<div class="item"><b>${x.Nama||'-'}</b> • <span class="badge">${x.NIK||'-'}</span><br>
+  <span class="small">${x['Tempat Lahir']||''}, ${x['Tanggal Lahir']||''} • ${x['Jenis Kelamin']||''}<br>
+  ${x.Alamat||''} RT ${x.RT||'-'}/RW ${x.RW||'-'}, ${x['Kel/Desa']||''}, ${x.Kecamatan||''}, ${x['Kab/Kota']||''}</span><br>
+  <span class="small">${x['Foto KTP']?'<a href="'+x['Foto KTP']+'" target="_blank">Foto KTP</a>':''}</span></div>`).join('')||'<div class="small">Belum ada data</div>';
+}
+function updateJam(){const d=new Date();el('jam').innerText=d.toLocaleTimeString('id-ID');el('tgl').innerText=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}setInterval(updateJam,1000);updateJam();
+function hitungJarak(a,b,c,d){const R=6371000,dl=(c-a)*Math.PI/180,dn=(d-b)*Math.PI/180;const x=Math.sin(dl/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dn/2)**2;return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
+function aturTombol(m,p){let bm=el('btnMasuk'),bp=el('btnPulang'),inf=el('statusHariIni');
+  if(m&&p){bm.disabled=true;bm.innerText="MASUK ✅ SUDAH";bp.disabled=true;bp.innerText="PULANG ✅ SUDAH";inf.innerText="✅ Presensi hari ini sudah lengkap";}
+  else if(m){bm.disabled=true;bm.innerText="MASUK ✅ SUDAH";bp.disabled=false;bp.innerText="PULANG";inf.innerText="✅ Sudah MASUK, tinggal PULANG.";}
+  else{bm.disabled=false;bm.innerText="MASUK";bp.disabled=true;bp.innerText="PULANG (Harus MASUK dulu)";inf.innerText="Belum absen hari ini.";}}
+if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>{lat=p.coords.latitude;lng=p.coords.longitude;alamat='https://maps.google.com/?q='+lat+','+lng;
+  el('lokasi').innerText='Lokasi: '+lat.toFixed(5)+', '+lng.toFixed(5);
+  jarakSaatIni=hitungJarak(lat,lng,LAT_KANTOR,LNG_KANTOR);
+  el('jarakText').innerText='Jarak ke kantor: '+Math.round(jarakSaatIni)+' meter';
+  el('kotakAlasan').style.display=jarakSaatIni>RADIUS_MAX?'block':'none';});
+async function loadAI(){try{const M='https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/';
+  await faceapi.nets.ssdMobilenetv1.loadFromUri(M);await faceapi.nets.faceLandmark68Net.loadFromUri(M);await faceapi.nets.faceRecognitionNet.loadFromUri(M);
+  aiSiap=true;el('faceStatus').innerText='✅ AI Siap';if(me)loadRefFace();
+  }catch(e){el('faceStatus').innerText='⚠️ MODE OFFLINE: Foto tetap bisa, verifikasi manual nanti.';}}loadAI();
 async function tampilPresensi(){
-  document.getElementById('haloNama').innerText = me.nip ? "Halo, "+me.nama+" - NIP "+me.nip : "User ini belum ada NIP, isi dulu di User Management";
-  if(me.nip && navigator.onLine){ try{ let r=await apiPost({action:'cekStatus'}); aturTombol(r.sudahMasuk,r.sudahPulang);
-        if(r.sudahMasuk && r.sudahPulang){ localStorage.removeItem('antrian_presensi'); } else if(r.sudahMasuk){ let a=JSON.parse(localStorage.getItem('antrian_presensi')||'[]'); a=a.filter(p=>p.status!=='MASUK'); localStorage.setItem('antrian_presensi',JSON.stringify(a)); } updateAntrian(); }catch(e){ document.getElementById('statusHariIni').innerText=e.message; } }
-  loadRefFace(); muatRiwayatAbsensi();
+  el('haloNama').innerText=me.nip?"Halo, "+me.nama+" - NIP "+me.nip:"User ini belum ada NIP, isi dulu di User Management";
+  if(me.nip&&navigator.onLine)try{let r=await apiPost({action:'cekStatus'});aturTombol(r.sudahMasuk,r.sudahPulang);
+    if(r.sudahMasuk&&r.sudahPulang)localStorage.removeItem('antrian_presensi');
+    else if(r.sudahMasuk){let a=JSON.parse(localStorage.getItem('antrian_presensi')||'[]');a=a.filter(p=>p.status!=='MASUK');localStorage.setItem('antrian_presensi',JSON.stringify(a));}
+    updateAntrian();}catch(e){el('statusHariIni').innerText=e.message;}
+  loadRefFace();muatRiwayatAbsensi();
 }
 async function muatRiwayatAbsensi(){
-  try{
-    const d = await apiPost({action:'listAbsensi'});
-    el('listAbsensi').innerHTML = d.map(x=>`<div class="item"><b>${x.Timestamp}</b> • <span class="badge">${x.Status}</span><br>${x.Nama} (${x.NIP})<br><span class="small">Kemiripan ${x.Kemiripan||'-'} • Jarak ${x['Jarak (meter)']||'-'} m ${x.Alasan?'• '+x.Alasan:''}</span></div>`).join('') || '<div class="small">Belum ada data</div>';
-  }catch(e){ el('listAbsensi').innerHTML='Gagal load: '+e.message; }
+  try{const d=await apiPost({action:'listAbsensi'});
+    el('listAbsensi').innerHTML=d.map(x=>`<div class="item"><b>${x.Timestamp}</b> • <span class="badge">${x.Status}</span><br>${x.Nama} (${x.NIP})<br><span class="small">Kemiripan ${x.Kemiripan||'-'} • Jarak ${x['Jarak (meter)']||'-'} m ${x.Alasan?'• '+x.Alasan:''}</span></div>`).join('')||'<div class="small">Belum ada data</div>';
+  }catch(e){el('listAbsensi').innerHTML='Gagal load: '+e.message;}
 }
-async function detectWajah(img){ let d=await faceapi.detectSingleFace(img,new faceapi.SsdMobilenetv1Options({minConfidence:0.3})).withFaceLandmarks().withFaceDescriptor(); if(!d) d=await faceapi.detectSingleFace(img,new faceapi.TinyFaceDetectorOptions({inputSize:512,scoreThreshold:0.3})).withFaceLandmarks().withFaceDescriptor(); return d; }
+async function detectWajah(img){let d=await faceapi.detectSingleFace(img,new faceapi.SsdMobilenetv1Options({minConfidence:0.3})).withFaceLandmarks().withFaceDescriptor();
+  if(!d)d=await faceapi.detectSingleFace(img,new faceapi.TinyFaceDetectorOptions({inputSize:512,scoreThreshold:0.3})).withFaceLandmarks().withFaceDescriptor();return d;}
 async function loadRefFace(){
-  if(!me || !me.nip) return;
-  let s=localStorage.getItem('ref_face_'+me.nip);
-  if(s){ try{ refDescriptor=new Float32Array(JSON.parse(s)); return; }catch(e){} }
-  if(!navigator.onLine||!aiSiap) return;
-  try{
-    let res=await apiPost({action:'getRefFoto'});
-    let img=new Image();
-    img.onload=async()=>{ let det=await detectWajah(img); if(det){ refDescriptor=det.descriptor; localStorage.setItem('ref_face_'+me.nip,JSON.stringify(Array.from(det.descriptor))); } };
-    img.src=res.foto;
-  }catch(e){ document.getElementById('faceStatus').innerText='⚠️ '+e.message; }
+  if(!me||!me.nip)return;let s=localStorage.getItem('ref_face_'+me.nip);
+  if(s)try{refDescriptor=new Float32Array(JSON.parse(s));return;}catch(e){}
+  if(!navigator.onLine||!aiSiap)return;
+  try{let res=await apiPost({action:'getRefFoto'});let img=new Image();
+    img.onload=async()=>{let det=await detectWajah(img);if(det){refDescriptor=det.descriptor;localStorage.setItem('ref_face_'+me.nip,JSON.stringify(Array.from(det.descriptor)));}};
+    img.src=res.foto;}catch(e){el('faceStatus').innerText='⚠️ '+e.message;}
 }
-document.getElementById('fileFoto').addEventListener('change',function(e){ let file=e.target.files[0]; if(!file) return; let reader=new FileReader(); reader.onload=function(ev){ let img=new Image(); img.onload=async()=>{ let c=document.createElement('canvas'); let w=img.width,h=img.height; if(w>500){h=h*500/w;w=500;} c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h); fotoData=c.toDataURL('image/jpeg',0.5); document.getElementById('preview').src=fotoData; document.getElementById('preview').style.display='block'; if(!navigator.onLine||!aiSiap||!refDescriptor){ isVerified=true;faceScore=0; document.getElementById('faceStatus').innerText='⚠️ OFFLINE: Foto tersimpan, verifikasi manual nanti.'; return; } let det=await detectWajah(img); if(!det){ alert('Tidak ada wajah! Foto ulang'); isVerified=false; return; } let dist=faceapi.euclideanDistance(refDescriptor,det.descriptor); faceScore=(1-dist).toFixed(2); if(dist<0.6){ isVerified=true; document.getElementById('faceStatus').innerText='✅ COCOK '+Math.round((1-dist)*100)+'%'; } else { isVerified=false; alert('Wajah bukan '+me.nama); fotoData=""; document.getElementById('preview').style.display='none'; } }; img.src=ev.target.result; }; reader.readAsDataURL(file); e.target.value=''; });
+el('fileFoto').addEventListener('change',function(e){let file=e.target.files[0];if(!file)return;let reader=new FileReader();
+  reader.onload=function(ev){let img=new Image();img.onload=async()=>{let c=document.createElement('canvas');let w=img.width,h=img.height;
+    if(w>500){h=h*500/w;w=500;}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
+    fotoData=c.toDataURL('image/jpeg',0.5);el('preview').src=fotoData;el('preview').style.display='block';
+    if(!navigator.onLine||!aiSiap||!refDescriptor){isVerified=true;faceScore=0;el('faceStatus').innerText='⚠️ OFFLINE: Foto tersimpan, verifikasi manual nanti.';return;}
+    let det=await detectWajah(img);if(!det){alert('Tidak ada wajah! Foto ulang');isVerified=false;return;}
+    let dist=faceapi.euclideanDistance(refDescriptor,det.descriptor);faceScore=(1-dist).toFixed(2);
+    if(dist<0.6){isVerified=true;el('faceStatus').innerText='✅ COCOK '+Math.round((1-dist)*100)+'%';}
+    else{isVerified=false;alert('Wajah bukan '+me.nama);fotoData="";el('preview').style.display='none';}};
+    img.src=ev.target.result;};reader.readAsDataURL(file);e.target.value='';});
 async function kirim(status){
-  if(!me) return alert('Login dulu');
-  if(!me.nip) return alert('User ini belum diisi NIP-nya di User Management');
-  if(!fotoData) return alert('Foto dulu!');
-  if(!isVerified&&navigator.onLine&&aiSiap) return alert('Wajah belum cocok');
-  let alasan=document.getElementById('alasanInput').value.trim();
-  if(jarakSaatIni>RADIUS_MAX&&!alasan) return alert('Di luar 200m, wajib isi alasan!');
-  let alasanFinal=alasan; if(!navigator.onLine) alasanFinal=(alasan?alasan+" | ":"")+"OFFLINE - VERIFIKASI MANUAL";
+  if(!me)return alert('Login dulu');if(!me.nip)return alert('User ini belum diisi NIP-nya di User Management');
+  if(!fotoData)return alert('Foto dulu!');if(!isVerified&&navigator.onLine&&aiSiap)return alert('Wajah belum cocok');
+  let alasan=el('alasanInput').value.trim();
+  if(jarakSaatIni>RADIUS_MAX&&!alasan)return alert('Di luar 200m, wajib isi alasan!');
+  let alasanFinal=alasan;if(!navigator.onLine)alasanFinal=(alasan?alasan+" | ":"")+"OFFLINE - VERIFIKASI MANUAL";
   let payload={status,lat,lng,alamat,foto:fotoData,faceScore,jarak:Math.round(jarakSaatIni),alasan:alasanFinal};
-  if(!navigator.onLine){ let a=JSON.parse(localStorage.getItem('antrian_presensi')||'[]'); a.push(payload); localStorage.setItem('antrian_presensi',JSON.stringify(a)); document.getElementById('msg').innerText="OFFLINE: Tersimpan di HP, auto kirim saat online."; updateAntrian(); fotoData="";isVerified=false;document.getElementById('preview').style.display='none'; if(status=='MASUK') aturTombol(true,false); else aturTombol(true,true); return; }
-  document.getElementById('msg').innerText='Mengirim...';
-  try{
-    let res=await apiPost(Object.assign({action:'saveAbsensi'},payload));
-    document.getElementById('msg').innerText=res.message;
-    fotoData="";isVerified=false;document.getElementById('preview').style.display='none';
-    aturTombol(res.status.sudahMasuk,res.status.sudahPulang);
-    muatRiwayatAbsensi();
-  }catch(e){ document.getElementById('msg').innerText="Gagal: "+e.message; }
+  if(!navigator.onLine){let a=JSON.parse(localStorage.getItem('antrian_presensi')||'[]');a.push(payload);localStorage.setItem('antrian_presensi',JSON.stringify(a));
+    el('msg').innerText="OFFLINE: Tersimpan di HP, auto kirim saat online.";updateAntrian();
+    fotoData="";isVerified=false;el('preview').style.display='none';
+    if(status=='MASUK')aturTombol(true,false);else aturTombol(true,true);return;}
+  el('msg').innerText='Mengirim...';
+  try{let res=await apiPost(Object.assign({action:'saveAbsensi'},payload));el('msg').innerText=res.message;
+    fotoData="";isVerified=false;el('preview').style.display='none';aturTombol(res.status.sudahMasuk,res.status.sudahPulang);muatRiwayatAbsensi();
+  }catch(e){el('msg').innerText="Gagal: "+e.message;}
 }
-function updateAntrian(){ let a=JSON.parse(localStorage.getItem('antrian_presensi')||'[]'); document.getElementById('antrianInfo').innerText=a.length?("Ada "+a.length+" presensi offline belum terkirim"):""; }
+function updateAntrian(){let a=JSON.parse(localStorage.getItem('antrian_presensi')||'[]');el('antrianInfo').innerText=a.length?("Ada "+a.length+" presensi offline belum terkirim"):"";}
 async function syncAntrian(){
-  let a=JSON.parse(localStorage.getItem('antrian_presensi')||'[]'); if(!a.length||!navigator.onLine||!me) return;
-  try{ let cek=await apiPost({action:'cekStatus'}); if(cek.sudahMasuk && cek.sudahPulang){ localStorage.removeItem('antrian_presensi'); updateAntrian(); return; } }catch(e){}
-  document.getElementById('msg').innerText="Mengirim antrian offline...";
-  for(let p of a){ try{ await apiPost(Object.assign({action:'saveAbsensi'},p)); let sisa=JSON.parse(localStorage.getItem('antrian_presensi')||'[]'); sisa=sisa.filter(x=>x.status!==p.status); localStorage.setItem('antrian_presensi',JSON.stringify(sisa)); }catch(e){} }
-  updateAntrian(); if(!JSON.parse(localStorage.getItem('antrian_presensi')||'[]').length) document.getElementById('msg').innerText="Data offline terkirim!";
+  let a=JSON.parse(localStorage.getItem('antrian_presensi')||'[]');if(!a.length||!navigator.onLine||!me)return;
+  try{let cek=await apiPost({action:'cekStatus'});if(cek.sudahMasuk&&cek.sudahPulang){localStorage.removeItem('antrian_presensi');updateAntrian();return;}}catch(e){}
+  el('msg').innerText="Mengirim antrian offline...";
+  for(let p of a)try{await apiPost(Object.assign({action:'saveAbsensi'},p));
+    let sisa=JSON.parse(localStorage.getItem('antrian_presensi')||'[]');sisa=sisa.filter(x=>x.status!==p.status);
+    localStorage.setItem('antrian_presensi',JSON.stringify(sisa));}catch(e){}
+  updateAntrian();if(!JSON.parse(localStorage.getItem('antrian_presensi')||'[]').length)el('msg').innerText="Data offline terkirim!";
 }
-window.addEventListener('online', syncAntrian);
-
+window.addEventListener('online',syncAntrian);
 async function muatUser(){
-  try{
-    const d = await apiPost({action:'listUsers'});
-    el('listUser').innerHTML = d.map(r=>`<div class="item"><b>${r.username}</b> • <span class="badge">${r.role}</span><br><span class="small">${r.nama||''} ${r.nip?'• NIP '+r.nip:''} • ${r.aktif?'Aktif':'Nonaktif'}</span><br><button class="btn-del" style="background:#dbeafe;color:#2563eb" onclick='isiUser(${JSON.stringify(r)})'>Edit</button> <button class="btn-del" onclick="hapusUser('${r.username}')">Del</button></div>`).join('') || '<div class="small">Belum ada user</div>';
-  }catch(e){ el('listUser').innerHTML='Gagal load: '+e.message; }
+  try{const d=await apiPost({action:'listUsers'});
+    el('listUser').innerHTML=d.map(r=>`<div class="item"><b>${r.username}</b> • <span class="badge">${r.role}</span><br><span class="small">${r.nama||''} ${r.nip?'• NIP '+r.nip:''} • ${r.aktif?'Aktif':'Nonaktif'}</span><br><button class="btn-del" style="background:#dbeafe;color:#2563eb" onclick='isiUser(${JSON.stringify(r)})'>Edit</button> <button class="btn-del" onclick="hapusUser('${r.username}')">Del</button></div>`).join('')||'<div class="small">Belum ada user</div>';
+  }catch(e){el('listUser').innerHTML='Gagal load: '+e.message;}
 }
-function isiUser(r){ el('uUsername').value=r.username; el('uRole').value=r.role; el('uNip').value=r.nip||''; el('uNama').value=r.nama||''; el('uAktif').value=r.aktif?'YA':'TIDAK'; el('uPassword').value=''; }
+function isiUser(r){el('uUsername').value=r.username;el('uRole').value=r.role;el('uNip').value=r.nip||'';el('uNama').value=r.nama||'';el('uAktif').value=r.aktif?'YA':'TIDAK';el('uPassword').value='';}
 async function simpanUser(){
-  try{
-    await apiPost({action:'simpanUser', username:el('uUsername').value, password:el('uPassword').value, role:el('uRole').value, nip:el('uNip').value, nama:el('uNama').value, aktif:el('uAktif').value==='YA'});
-    muatUser(); alert('User tersimpan.');
-  }catch(e){ alert('Gagal: '+e.message); }
+  try{await apiPost({action:'simpanUser',username:el('uUsername').value,password:el('uPassword').value,role:el('uRole').value,nip:el('uNip').value,nama:el('uNama').value,aktif:el('uAktif').value==='YA'});
+    muatUser();alert('User tersimpan.');}catch(e){alert('Gagal: '+e.message);}
 }
-async function hapusUser(username){ if(confirm('Hapus user '+username+'?')){ try{ await apiPost({action:'hapusUser',username:username}); muatUser(); }catch(e){ alert(e.message); } } }
-
-if(token && me) tampilApp();
-updateAntrian();
-if(navigator.onLine && me){ setTimeout(syncAntrian, 2000); }
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+async function hapusUser(username){if(confirm('Hapus user '+username+'?'))try{await apiPost({action:'hapusUser',username:username});muatUser();}catch(e){alert(e.message);}}
+if(token&&me)tampilApp();updateAntrian();
+if(navigator.onLine&&me)setTimeout(syncAntrian,2000);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
